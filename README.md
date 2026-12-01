@@ -1,9 +1,7 @@
 # EduGuard: Project Overview dan Project Requirements
 
 UAS Graf Sains Data, S1 Sains Data, FMIPA, Universitas Negeri Surabaya  
-Semester Gasal 2026/2027 | Tim 4 orang | Revisi 2, 1 Desember 2026
-
-Dokumen ini menjadi pegangan kerja kelompok dan acuan pengisian proposal. Persetujuan judul, pengolahan OULAD, pembuatan dataset UNESA, pelatihan model, dan validasi pada data mahasiswa UNESA belum dinyatakan selesai.
+Semester Gasal 2026/2027
 
 ## 1. Project overview
 
