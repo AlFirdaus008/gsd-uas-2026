@@ -6,22 +6,23 @@ Di graf, satu pendaftaran adalah busur `Enrollment` yang menghubungkan mahasiswa
 
 ## Notebook
 
-| File                                                                                         | Kode Eksperimen | HeteroConv | HGT | O0  |
-| -------------------------------------------------------------------------------------------- | --------------- | ---------- | --- | --- |
-| [01_EduGuard_EDA_dan_Preprocessing.ipynb](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) | -               | -          | -   | -   |
-| [02_EduGuard_Konstruksi_Graf.ipynb](notebooks/02_EduGuard_Konstruksi_Graf.ipynb)             | -               | -          | -   | -   |
-| [03_EduGuard_Baseline_Tabular.ipynb](notebooks/03_EduGuard_Baseline_Tabular.ipynb)           | -               | -          | -   | -   |
-| [04_HGT_1L.ipynb](notebooks/04_HGT_1L.ipynb)                                                 | A1              | -          | ✓   | -   |
-| [05_HGT_2L.ipynb](notebooks/05_HGT_2L.ipynb)                                                 | A2              | -          | ✓   | -   |
-| [06_HGT_3L.ipynb](notebooks/06_HGT_3L.ipynb)                                                 | A3              | -          | ✓   | -   |
-| [07_HGT_4L.ipynb](notebooks/07_HGT_4L.ipynb)                                                 | A4              | -          | ✓   | -   |
-| [08_HeteroConv-O0_1L.ipynb](notebooks/08_HeteroConv-O0_1L.ipynb)                             | B1              | ✓          | -   | ✓   |
-| [09_HeteroConv-O0_2L.ipynb](notebooks/09_HeteroConv-O0_2L.ipynb)                             | B2              | ✓          | -   | ✓   |
-| [10_HeteroConv-O0_3L.ipynb](notebooks/10_HeteroConv-O0_3L.ipynb)                             | B3              | ✓          | -   | ✓   |
-| [11_HeteroConv-O0_4L.ipynb](notebooks/11_HeteroConv-O0_4L.ipynb)                             | B4              | ✓          | -   | ✓   |
-| [12_HeteroConv-O0_1L-HGT_1L.ipynb](notebooks/12_HeteroConv-O0_1L-HGT_1L.ipynb)               | C2              | ✓          | ✓   | ✓   |
-| [13_HeteroConv-O0_1L-HGT_2L.ipynb](notebooks/13_HeteroConv-O0_1L-HGT_2L.ipynb)               | C3              | ✓          | ✓   | ✓   |
-| [14_HeteroConv-O0_1L-HGT_3L.ipynb](notebooks/14_HeteroConv-O0_1L-HGT_3L.ipynb)               | C4              | ✓          | ✓   | ✓   |
+| File                                                                                         | Kode Eksperimen | HeteroConv | HGT | O0  | O1 |
+| -------------------------------------------------------------------------------------------- | --------------- | ---------- | --- | --- | --- |
+| [01_EduGuard_EDA_dan_Preprocessing.ipynb](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) | -               | -          | -   | -   | - |
+| [02_EduGuard_Konstruksi_Graf.ipynb](notebooks/02_EduGuard_Konstruksi_Graf.ipynb)             | -               | -          | -   | -   | - |
+| [03_EduGuard_Baseline_Tabular.ipynb](notebooks/03_EduGuard_Baseline_Tabular.ipynb)           | -               | -          | -   | -   | - |
+| [04_HGT_1L.ipynb](notebooks/04_HGT_1L.ipynb)                                                 | A1              | -          | ✓   | -   | - |
+| [05_HGT_2L.ipynb](notebooks/05_HGT_2L.ipynb)                                                 | A2              | -          | ✓   | -   | - |
+| [06_HGT_3L.ipynb](notebooks/06_HGT_3L.ipynb)                                                 | A3              | -          | ✓   | -   | - |
+| [07_HGT_4L.ipynb](notebooks/07_HGT_4L.ipynb)                                                 | A4              | -          | ✓   | -   | - |
+| [08_HeteroConv-O0_1L.ipynb](notebooks/08_HeteroConv-O0_1L.ipynb)                             | B1              | ✓          | -   | ✓   | - |
+| [09_HeteroConv-O0_2L.ipynb](notebooks/09_HeteroConv-O0_2L.ipynb)                             | B2              | ✓          | -   | ✓   | - |
+| [10_HeteroConv-O0_3L.ipynb](notebooks/10_HeteroConv-O0_3L.ipynb)                             | B3              | ✓          | -   | ✓   | - |
+| [11_HeteroConv-O0_4L.ipynb](notebooks/11_HeteroConv-O0_4L.ipynb)                             | B4              | ✓          | -   | ✓   | - |
+| [12_HeteroConv-O0_1L-HGT_1L.ipynb](notebooks/12_HeteroConv-O0_1L-HGT_1L.ipynb)               | C2              | ✓          | ✓   | ✓   | - |
+| [13_HeteroConv-O0_1L-HGT_2L.ipynb](notebooks/13_HeteroConv-O0_1L-HGT_2L.ipynb)               | C3              | ✓          | ✓   | ✓   | - |
+| [14_HeteroConv-O0_1L-HGT_3L.ipynb](notebooks/14_HeteroConv-O0_1L-HGT_3L.ipynb)               | C4              | ✓          | ✓   | ✓   | - |
+| [15_HeteroConv-O1_3L.ipynb](notebooks/15_HeteroConv-O1_3L.ipynb) | B3–O1 | ✓ | - | - | ✓ |
 
 [Proposal UAS](docs/GSD-Proposal.docx) · [Project Overview](PROJECT_OVERVIEW.md)
 
