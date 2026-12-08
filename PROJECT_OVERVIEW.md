@@ -645,7 +645,7 @@ Jam, sesi kelas, dan tautan pengumpulan mengikuti pengumuman Google Classroom. T
 
 ## 12. Urutan implementasi
 
-Repositori dimulai dari [proposal](GSD-Proposal.docx), [README](README.md), dan dokumen ini. [Notebook EDA](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) memakai CSV di `data/raw/oulad/` dan menyimpan grafik di `outputs/figures/`. Preprocessing akan ditambahkan setelah EDA di notebook yang sama.
+Repositori dimulai dari [proposal](docs/GSD-Proposal.docx), [README](README.md), dan dokumen ini. [Notebook EDA](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) memakai CSV di `data/raw/oulad/` dan menyimpan grafik di `outputs/figures/`. Preprocessing akan ditambahkan setelah EDA di notebook yang sama.
 
 1. Siapkan tujuh CSV OULAD dan catat sumber serta checksum. Cocokkan definisi dan hasil EDA dengan notebook terbaru dari tim sebelum memperbarui angka di proposal.
 2. Pakai 2013B, 2013J, dan 2014J sebagai rancangan awal untuk train, validasi, dan test. Pastikan mahasiswa tidak muncul di dua split. Periksa kalender dan ketersediaan label. Jika tanggal rilis label belum bisa dibuktikan, laporkan evaluasi sebagai retrospektif.
