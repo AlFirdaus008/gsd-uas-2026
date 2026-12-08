@@ -10,7 +10,7 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 
 Di OULAD, satu penyelenggaraan (_presentation_) adalah satu modul yang dibuka pada satu periode. Setiap mahasiswa yang terdaftar pada penyelenggaraan itu memiliki satu busur `Enrollment` dari `Mahasiswa` ke `PenyelenggaraanMataKuliah`, dengan kunci `(id_student, code_module, code_presentation)`. Jika seorang mahasiswa mengambil dua modul, model memberi dua skor risiko, masing-masing untuk pendaftaran yang masih aktif pada hari prediksi.
 
-Judul pada proposal saat ini tercantum di bawah ini.
+Judul pada proposal :
 
 > EduGuard: Deteksi Dini Risiko Kegagalan Akademik Mahasiswa Menggunakan Heterogeneous Graph Neural Network sebagai Prototipe Pendukung Early Warning System UNESA.
 
