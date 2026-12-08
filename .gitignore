@@ -2,3 +2,11 @@
 dset/
 .ipynb_checkpoints/
 __pycache__/
+
+# Data mentah dan hasil olahan lokal
+/oulad/
+/data/processed/
+/data/manifests/provisional_labeled_samples.jsonl
+/data/manifests/oulad_labels.csv
+.venv/
+/data/raw/
