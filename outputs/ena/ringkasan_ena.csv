@@ -1,0 +1,3 @@
+split,pendaftaran,mahasiswa_unik,penyelenggaraan,sparsity_R5_persen,sparsity_R6_persen,pendaftaran_tanpa_R5,pendaftaran_tanpa_R6,komponen_terhubung_R5,komponen_terbesar,derajat_sumber_belajar_maks
+train,4002,4000,3,84.72283335490272,52.64346190028222,123,359,126,1641,1406
+val,7339,7336,6,86.26711236167982,51.3084153391289,251,1269,257,2123,1848
