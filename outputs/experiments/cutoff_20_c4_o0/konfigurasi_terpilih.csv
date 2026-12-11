@@ -1,4 +1,4 @@
-seed,konfigurasi,model,epoch_terbaik,ambang,folder_checkpoint
-42,B3,HeteroConv B3 O0,6,0.4756026268005371,cutoff_20_b3_o0
-123,B3,HeteroConv B3 O0,7,0.4885554611682892,cutoff_20_b3_o0
-2026,B3,HeteroConv B3 O0,98,0.5833537578582764,cutoff_20_b3_o0
+seed,konfigurasi,model,epoch_terbaik,threshold,folder_checkpoint
+42,B3,HeteroConv B3 O0,6,0.4756025969982147,cutoff_20_b3_o0
+123,B3,HeteroConv B3 O0,7,0.4885554313659668,cutoff_20_b3_o0
+2026,B3,HeteroConv B3 O0,98,0.581453800201416,cutoff_20_b3_o0

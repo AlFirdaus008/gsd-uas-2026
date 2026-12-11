@@ -1,0 +1,4 @@
+seed,konfigurasi,model,AP,epoch_terbaik,threshold,cutoff,checkpoint
+42,B3-O6,HeteroConv B3 O6,0.6553502993303665,88,0.4495277106761932,20,outputs/experiments/cutoff_20_b3_o6/b3_o6_seed_42.pt
+123,B3-O6,HeteroConv B3 O6,0.6535210105947279,87,0.5245352983474731,20,outputs/experiments/cutoff_20_b3_o6/b3_o6_seed_123.pt
+2026,B3-O6,HeteroConv B3 O6,0.6560087797703723,115,0.6218698024749756,20,outputs/experiments/cutoff_20_b3_o6/b3_o6_seed_2026.pt
