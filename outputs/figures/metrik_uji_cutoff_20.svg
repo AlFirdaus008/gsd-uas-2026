@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title">
+<title id="title">Perbandingan enam metrik uji pada cutoff 20%</title>
+<rect width="960" height="820" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#172B3D">
+<text x="32" y="42" font-size="28" font-weight="700">Metrik uji pada cutoff 20%</text>
+<text x="32" y="68" font-size="16">8.149 pendaftaran uji · Semua panel memakai skala 0–1</text>
+<text x='32' y='106' font-size='18' font-weight='700'>Average Precision</text>
+<line x1='186' x2='186' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='186' y='283' font-size='13' text-anchor='middle'>0</text>
+<line x1='296' x2='296' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='296' y='283' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='406' x2='406' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='406' y='283' font-size='13' text-anchor='middle'>1</text>
+<text x='32' y='140' font-size='14'>B3-O6</text>
+<rect x='186' y='125' width='145' height='20' rx='2' fill='#164C78'/>
+<text x='339' y='140' font-size='14'>0,6590</text>
+<path d='M 330.54 130 V 140 M 330.54 135 H 331.43 M 331.43 130 V 140' stroke='#101820' stroke-width='1.2' fill='none'/>
+<text x='32' y='175' font-size='14'>Logistic Regression</text>
+<rect x='186' y='160' width='137' height='20' rx='2' fill='#627487'/>
+<text x='331' y='175' font-size='14'>0,6205</text>
+<text x='32' y='210' font-size='14'>XGBoost</text>
+<rect x='186' y='195' width='133' height='20' rx='2' fill='#956022'/>
+<text x='327' y='210' font-size='14'>0,6046</text>
+<path d='M 318.419 200 V 210 M 318.419 205 H 319.626 M 319.626 200 V 210' stroke='#101820' stroke-width='1.2' fill='none'/>
+<text x='32' y='245' font-size='14'>MLP Tabular</text>
+<rect x='186' y='230' width='137' height='20' rx='2' fill='#347267'/>
+<text x='331' y='245' font-size='14'>0,6226</text>
+<path d='M 322.449 235 V 245 M 322.449 240 H 323.509 M 323.509 235 V 245' stroke='#101820' stroke-width='1.2' fill='none'/>
+<text x='492' y='106' font-size='18' font-weight='700'>ROC AUC</text>
+<line x1='646' x2='646' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='646' y='283' font-size='13' text-anchor='middle'>0</text>
+<line x1='756' x2='756' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='756' y='283' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='866' x2='866' y1='118' y2='264' stroke='#D9E1E8'/>
+<text x='866' y='283' font-size='13' text-anchor='middle'>1</text>
+<text x='492' y='140' font-size='14'>B3-O6</text>
+<rect x='646' y='125' width='164' height='20' rx='2' fill='#164C78'/>
+<text x='818' y='140' font-size='14'>0,7470</text>
+<text x='492' y='175' font-size='14'>Logistic Regression</text>
+<rect x='646' y='160' width='157' height='20' rx='2' fill='#627487'/>
+<text x='811' y='175' font-size='14'>0,7154</text>
+<text x='492' y='210' font-size='14'>XGBoost</text>
+<rect x='646' y='195' width='153' height='20' rx='2' fill='#956022'/>
+<text x='807' y='210' font-size='14'>0,6960</text>
+<text x='492' y='245' font-size='14'>MLP Tabular</text>
+<rect x='646' y='230' width='158' height='20' rx='2' fill='#347267'/>
+<text x='812' y='245' font-size='14'>0,7169</text>
+<text x='32' y='330' font-size='18' font-weight='700'>Accuracy</text>
+<line x1='186' x2='186' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='186' y='507' font-size='13' text-anchor='middle'>0</text>
+<line x1='296' x2='296' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='296' y='507' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='406' x2='406' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='406' y='507' font-size='13' text-anchor='middle'>1</text>
+<text x='32' y='364' font-size='14'>B3-O6</text>
+<rect x='186' y='349' width='154' height='20' rx='2' fill='#164C78'/>
+<text x='348' y='364' font-size='14'>0,6989</text>
+<text x='32' y='399' font-size='14'>Logistic Regression</text>
+<rect x='186' y='384' width='146' height='20' rx='2' fill='#627487'/>
+<text x='340' y='399' font-size='14'>0,6618</text>
+<text x='32' y='434' font-size='14'>XGBoost</text>
+<rect x='186' y='419' width='148' height='20' rx='2' fill='#956022'/>
+<text x='342' y='434' font-size='14'>0,6717</text>
+<text x='32' y='469' font-size='14'>MLP Tabular</text>
+<rect x='186' y='454' width='147' height='20' rx='2' fill='#347267'/>
+<text x='341' y='469' font-size='14'>0,6693</text>
+<text x='492' y='330' font-size='18' font-weight='700'>Macro F1</text>
+<line x1='646' x2='646' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='646' y='507' font-size='13' text-anchor='middle'>0</text>
+<line x1='756' x2='756' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='756' y='507' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='866' x2='866' y1='342' y2='488' stroke='#D9E1E8'/>
+<text x='866' y='507' font-size='13' text-anchor='middle'>1</text>
+<text x='492' y='364' font-size='14'>B3-O6</text>
+<rect x='646' y='349' width='150' height='20' rx='2' fill='#164C78'/>
+<text x='804' y='364' font-size='14'>0,6822</text>
+<text x='492' y='399' font-size='14'>Logistic Regression</text>
+<rect x='646' y='384' width='142' height='20' rx='2' fill='#627487'/>
+<text x='796' y='399' font-size='14'>0,6474</text>
+<text x='492' y='434' font-size='14'>XGBoost</text>
+<rect x='646' y='419' width='141' height='20' rx='2' fill='#956022'/>
+<text x='795' y='434' font-size='14'>0,6387</text>
+<text x='492' y='469' font-size='14'>MLP Tabular</text>
+<rect x='646' y='454' width='143' height='20' rx='2' fill='#347267'/>
+<text x='797' y='469' font-size='14'>0,6518</text>
+<text x='32' y='554' font-size='18' font-weight='700'>Precision kelas risiko</text>
+<line x1='186' x2='186' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='186' y='731' font-size='13' text-anchor='middle'>0</text>
+<line x1='296' x2='296' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='296' y='731' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='406' x2='406' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='406' y='731' font-size='13' text-anchor='middle'>1</text>
+<text x='32' y='588' font-size='14'>B3-O6</text>
+<rect x='186' y='573' width='130' height='20' rx='2' fill='#164C78'/>
+<text x='324' y='588' font-size='14'>0,5908</text>
+<text x='32' y='623' font-size='14'>Logistic Regression</text>
+<rect x='186' y='608' width='119' height='20' rx='2' fill='#627487'/>
+<text x='313' y='623' font-size='14'>0,5412</text>
+<text x='32' y='658' font-size='14'>XGBoost</text>
+<rect x='186' y='643' width='125' height='20' rx='2' fill='#956022'/>
+<text x='319' y='658' font-size='14'>0,5697</text>
+<text x='32' y='693' font-size='14'>MLP Tabular</text>
+<rect x='186' y='678' width='122' height='20' rx='2' fill='#347267'/>
+<text x='316' y='693' font-size='14'>0,5539</text>
+<text x='492' y='554' font-size='18' font-weight='700'>Recall kelas risiko</text>
+<line x1='646' x2='646' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='646' y='731' font-size='13' text-anchor='middle'>0</text>
+<line x1='756' x2='756' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='756' y='731' font-size='13' text-anchor='middle'>0,5</text>
+<line x1='866' x2='866' y1='566' y2='712' stroke='#D9E1E8'/>
+<text x='866' y='731' font-size='13' text-anchor='middle'>1</text>
+<text x='492' y='588' font-size='14'>B3-O6</text>
+<rect x='646' y='573' width='138' height='20' rx='2' fill='#164C78'/>
+<text x='792' y='588' font-size='14'>0,6290</text>
+<text x='492' y='623' font-size='14'>Logistic Regression</text>
+<rect x='646' y='608' width='135' height='20' rx='2' fill='#627487'/>
+<text x='789' y='623' font-size='14'>0,6156</text>
+<text x='492' y='658' font-size='14'>XGBoost</text>
+<rect x='646' y='643' width='109' height='20' rx='2' fill='#956022'/>
+<text x='763' y='658' font-size='14'>0,4963</text>
+<text x='492' y='693' font-size='14'>MLP Tabular</text>
+<rect x='646' y='678' width='132' height='20' rx='2' fill='#347267'/>
+<text x='786' y='693' font-size='14'>0,5982</text>
+<text x="32" y="795" font-size="14">Garis pada batang AP menunjukkan ±1 simpangan baku antar-seed. Logistic Regression dijalankan sekali.</text>
+</g></svg>

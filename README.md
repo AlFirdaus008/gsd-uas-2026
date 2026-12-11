@@ -48,7 +48,7 @@ B3–O0 meraih AP validasi rata-rata **0,6382** pada perbandingan awal arsitektu
 | Precision kelas risiko |          0,5908 |              0,5412 |          0,5697 |          0,5539 |
 | Recall kelas risiko    |          0,6290 |              0,6156 |          0,4963 |          0,5982 |
 
-Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6, XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv) Evaluasi pada cutoff 10% dan 30% masih direncanakan.
+![Grafik batang enam metrik uji untuk empat model pada cutoff 20%](outputs/figures/metrik_uji_cutoff_20.svg)
 
 ## Notebook
 

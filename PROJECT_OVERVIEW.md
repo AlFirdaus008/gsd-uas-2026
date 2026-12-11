@@ -24,6 +24,8 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 | Precision kelas risiko | 0,5908 | 0,5412 | 0,5697 | 0,5539 |
 | Recall kelas risiko | 0,6290 | 0,6156 | 0,4963 | 0,5982 |
 
+![Grafik batang enam metrik uji untuk empat model pada cutoff 20%](outputs/figures/metrik_uji_cutoff_20.svg)
+
 Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6, XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv)
 
 AP dan ROC AUC dihitung dari skor risiko. Accuracy, Macro F1, precision, dan recall dihitung dari kelas prediksi setelah threshold dari data validasi diterapkan. [Rekap validasi GNN](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
