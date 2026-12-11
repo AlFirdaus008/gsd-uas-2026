@@ -6,22 +6,23 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 
 ## Status proyek
 
-| Tahap | Keluaran |
-| --- | --- |
-| EDA, preprocessing, dan konstruksi graf | Notebook 01–02 menghasilkan snapshot 10%, 20%, dan 30%. ENA pada notebook 02 membahas topologi, sparsity, sentralitas, komunitas, dan perbedaan label pada pendaftaran yang berbagi materi di cutoff 20%. |
-| Arsitektur dan kedalaman | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3–O0 memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6383). |
-| Operator per relasi | Notebook 15–22 membandingkan O0–O7 pada B3. B3–O6 terpilih dengan rata-rata AP validasi 0,6556 dari seed 42, 123, dan 2026. Selisihnya 0,0172 terhadap B3–O0. |
-| Evaluasi cutoff 20% | Notebook 23 mengevaluasi B3–O6 dan Logistic Regression pada 8.149 pendaftaran uji. Prevalensi risiko sebesar 37,32%. |
-| Setelah cutoff 20% | Evaluasi model pada cutoff 10% dan 30%, ablation, dan analisis error. |
+| Tahap                                   | Keluaran                                                                                                                                                                                                                                  |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proposal                                | Seluruh butir proposal selesai menurut konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                                                                         |
+| EDA, preprocessing, dan konstruksi graf | Notebook 01–02 menghasilkan snapshot 10%, 20%, dan 30%. ENA pada notebook 02 membahas topologi, sparsity, sentralitas, komunitas, dan perbedaan label pada pendaftaran yang berbagi materi di cutoff 20%.                                 |
+| Arsitektur dan kedalaman                | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3–O0 memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6382).                                                                                                      |
+| Operator per relasi                     | Notebook 15–22 membandingkan O0–O7 pada B3. Bersama tahap arsitektur, rekap memuat 18 konfigurasi GNN dan 54 pelatihan. B3–O6 terpilih dengan rata-rata AP validasi 0,6550 dari seed 42, 123, dan 2026. Selisihnya 0,0168 terhadap B3–O0. |
+| Evaluasi cutoff 20%                     | Notebook 23 mengevaluasi B3–O6 dan Logistic Regression pada 8.149 pendaftaran uji. Prevalensi risiko sebesar 37,32%.                                                                                                                      |
+| Pekerjaan berikutnya                    | Evaluasi model pada cutoff 10% dan 30%, ablation, dan analisis kesalahan.                                                                                                                                                                 |
 
-| Metrik uji | B3–O6 (rata-rata ± SD) | Logistic Regression |
-| --- | ---: | ---: |
-| Average Precision (AP) | 0,6596 ± 0,0020 | 0,6205 |
-| ROC AUC | 0,7472 ± 0,0008 | 0,7154 |
-| Accuracy | 0,7013 ± 0,0028 | 0,6618 |
-| Macro F1 | 0,6833 ± 0,0012 | 0,6474 |
-| Precision kelas risiko | 0,5959 ± 0,0065 | 0,5412 |
-| Recall kelas risiko | 0,6206 ± 0,0128 | 0,6156 |
+| Metrik uji             | B3–O6 (rata-rata ± SD) | Logistic Regression |
+| ---------------------- | ---------------------: | ------------------: |
+| Average Precision (AP) |        0,6590 ± 0,0020 |              0,6205 |
+| ROC AUC                |        0,7470 ± 0,0006 |              0,7154 |
+| Accuracy               |        0,6989 ± 0,0017 |              0,6618 |
+| Macro F1               |        0,6822 ± 0,0002 |              0,6474 |
+| Precision kelas risiko |        0,5908 ± 0,0048 |              0,5412 |
+| Recall kelas risiko    |        0,6290 ± 0,0130 |              0,6156 |
 
 AP memakai skor model secara langsung. Accuracy, Macro F1, precision, dan recall memakai kelas prediksi setelah threshold dari validasi diterapkan. SD pada tabel adalah simpangan baku antarseed B3–O6 pada set uji yang sama. [Rekap validasi](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv) · [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji/ringkasan_uji.csv)
 
@@ -29,7 +30,7 @@ AP memakai skor model secara langsung. Accuracy, Macro F1, precision, dan recall
 
 ### 1.1 Satu prediksi per pendaftaran mata kuliah
 
-Di OULAD, satu penyelenggaraan (_presentation_) adalah satu modul yang dibuka pada satu periode. Setiap mahasiswa yang terdaftar pada penyelenggaraan itu memiliki satu busur `Enrollment` dari `Mahasiswa` ke `PenyelenggaraanMataKuliah`, dengan kunci `(id_student, code_module, code_presentation)`. Jika seorang mahasiswa mengambil dua modul, model memberi dua skor risiko, masing-masing untuk pendaftaran yang masih aktif pada hari prediksi.
+Di OULAD, satu penyelenggaraan (_presentation_) adalah satu modul yang dibuka pada satu periode. Setiap mahasiswa yang terdaftar pada penyelenggaraan itu memiliki satu busur `Enrollment` dari `Student` ke `ModulePresentation`, dengan kunci `(id_student, code_module, code_presentation)`. Jika seorang mahasiswa mengambil dua modul, model memberi dua skor risiko, masing-masing untuk pendaftaran yang masih aktif pada hari prediksi.
 
 Judul pada proposal :
 
@@ -40,7 +41,7 @@ Kelas risiko mencakup `Fail` dan `Withdrawn`. OULAD mencatat hasil pendaftaran p
 | Komponen               | Rancangan penelitian                                                                                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Keluaran utama         | Notebook, data olahan, graf, konfigurasi, prediksi, visualisasi, dan laporan UAS                                                                                                |
-| Tugas utama            | Edge Classification. Model mengklasifikasikan risiko setiap busur `Enrollment` yang aktif saat cutoff                                                                        |
+| Tugas utama            | Edge Classification. Model mengklasifikasikan risiko setiap busur `Enrollment` yang aktif saat cutoff                                                                           |
 | Label biner            | Kelas 1 mencakup `Fail` dan `Withdrawn`. Kelas 0 mencakup `Pass` dan `Distinction`                                                                                              |
 | Label asli             | Simpan `final_result` empat kelas dan encoding empat kelas secara terpisah dari input                                                                                           |
 | Tugas tambahan         | Edge Regression untuk skor asesmen mendatang. Jika jadwal dan label mendukung, bandingkan klasifikasi saja (_single-task_) dengan klasifikasi dan regresi bersama (_multitask_) |
@@ -51,7 +52,7 @@ Kelas risiko mencakup `Fail` dan `Withdrawn`. OULAD mencatat hasil pendaftaran p
 | Kedalaman dan operator | 1–4 lapisan menghasilkan 11 susunan arsitektur unik. O0–O7 mengatur operator pada blok HeteroConv                                                                               |
 | Ketersediaan nilai     | Analisis utama memakai aturan _strict temporal_. Pengujian _score-aware_ memakai asumsi waktu rilis yang ditetapkan sebelum eksperimen                                          |
 | Data                   | OULAD untuk pengembangan, pelatihan, dan evaluasi prototipe UAS                                                                                                                 |
-| Pemilihan model        | Pilih model menurut Average Precision (AP) pada data validasi. Buka data uji setelah model dan threshold keputusan ditetapkan                                                      |
+| Pemilihan model        | Pilih model menurut Average Precision (AP) pada data validasi. Buka data uji setelah model dan threshold keputusan ditetapkan                                                   |
 | Dashboard              | Opsional setelah keluaran penelitian selesai                                                                                                                                    |
 
 ### 1.2 Pertanyaan dan tujuan penelitian
@@ -162,24 +163,41 @@ Tim memilih sendiri target evaluasi, arsitektur, dan jumlah lapisan. Dashboard b
 
 Gunakan kolom bukti saat menilai kemajuan. Misalnya, E01 selesai setelah tim dapat membaca ketujuh tabel dan mencocokkan catatan sumber, checksum, serta jumlah barisnya. Manifest adalah berkas pencatatan yang menyimpan sumber, aturan, atau daftar sampel untuk satu tahap kerja.
 
-| ID  | Pekerjaan                 | Bukti penyelesaian                                                                                                                                                                                           | Penanggung jawab               |
-| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
-| E01 | Akuisisi OULAD            | Tujuh tabel dapat dibaca. Manifest mencatat URL, waktu unduh, lisensi, checksum (sidik berkas), dan jumlah baris                                                                                             | Orang 2                        |
-| E02 | Pemeriksaan data          | Kamus data dan pemeriksaan kunci penggabungan tersedia. Notebook menampilkan jumlah data kosong, distribusi label, rasio kelas, kelangkaan interaksi, dan pencilan                                           | Orang 2                        |
-| E03 | Target dan pembagian data | Manifest mengaitkan label busur dengan kunci pendaftaran aktif, waktu prediksi, periode usulan dan periode akhir. Audit mencatat waktu ketersediaan label dan memastikan tidak ada mahasiswa pada dua split | Orang 3 dan 4                  |
-| E04 | Fitur temporal            | Untuk setiap cutoff 10/20/30%, manifest mencatat hari aktual, fitur aktif, dan mask. Parameter transformasi hanya dipelajari dari data latih                                                                 | Orang 3                        |
-| E05 | Graf                      | Kamus mencakup 12 tipe simpul, 13 relasi maju, dan 13 balik. Jumlah aktual per tipe tercatat untuk setiap split, penyelenggaraan, dan cutoff                                                                 | Orang 3                        |
-| E06 | Baseline                  | Majority, Logistic Regression, XGBoost dan MLP menghasilkan prediksi pada sampel uji sebanding                                                                                                               | Orang 4                        |
-| E07 | Perbandingan GNN          | Konfigurasi, seed, checkpoint, dan log menunjukkan arsitektur A/B/C, kedalaman 1–4, serta operator O0–O7 yang diuji. Laporan menyebut kombinasi yang dilewati beserta alasannya                              | Orang 4                        |
-| E08 | Evaluasi                  | Hasil per cutoff mencakup AP, metrik pendukung, matriks kebingungan, rata-rata dan simpangan baku tiga seed, pengujian atribut, dan ablation. Sertakan hasil regresi jika dijalankan                         | Orang 4                        |
-| E09 | Audit kebocoran           | Hasil pemeriksaan bagian 9 tersedia. Setiap kegagalan disertai perbaikan atau batas kesimpulan yang terdampak                                                                                                | Orang 3 dan 4                  |
-| E11 | Proposal                  | Seluruh kolom template terisi, termasuk 4–5 jurnal yang memenuhi syarat. Jenis tugas, diagram graf, label, dan keluaran model konsisten dengan Edge Classification pada busur `Enrollment`, dengan konfirmasi R09                     | Semua, dikoordinasikan Orang 1 |
-| E12 | Reproduksi                | Anggota lain menjalankan ulang notebook dengan data, konfigurasi, lingkungan, dan manifest yang terdokumentasi. Selisih hasil berada dalam toleransi yang dilaporkan                                         | Semua                          |
-| E13 | Penyerahan                | Simpan bukti pengumpulan, commit pada `main`, presentasi, laporan, dan formulir AI sesuai tahap UAS                                                                                                          | Semua, dikoordinasikan Orang 1 |
+| ID  | Pekerjaan                 | Bukti penyelesaian                                                                                                                                                                                                | Penanggung jawab               |
+| --- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| E01 | Akuisisi OULAD            | Tujuh tabel dapat dibaca. Manifest mencatat URL, waktu unduh, lisensi, checksum (sidik berkas), dan jumlah baris                                                                                                  | Orang 2                        |
+| E02 | Pemeriksaan data          | Kamus data dan pemeriksaan kunci penggabungan tersedia. Notebook menampilkan jumlah data kosong, distribusi label, rasio kelas, kelangkaan interaksi, dan pencilan                                                | Orang 2                        |
+| E03 | Target dan pembagian data | Manifest mengaitkan label busur dengan kunci pendaftaran aktif, waktu prediksi, periode usulan dan periode akhir. Audit mencatat waktu ketersediaan label dan memastikan tidak ada mahasiswa pada dua split       | Orang 3 dan 4                  |
+| E04 | Fitur temporal            | Untuk setiap cutoff 10/20/30%, manifest mencatat hari aktual, fitur aktif, dan mask. Parameter transformasi hanya dipelajari dari data latih                                                                      | Orang 3                        |
+| E05 | Graf                      | Kamus mencakup 12 tipe simpul, 13 relasi maju, dan 13 balik. Jumlah aktual per tipe tercatat untuk setiap split, penyelenggaraan, dan cutoff                                                                      | Orang 3                        |
+| E06 | Baseline                  | Majority, Logistic Regression, XGBoost dan MLP menghasilkan prediksi pada sampel uji sebanding                                                                                                                    | Orang 4                        |
+| E07 | Perbandingan GNN          | Konfigurasi, seed, checkpoint, dan log menunjukkan arsitektur A/B/C, kedalaman 1–4, serta operator O0–O7 yang diuji. Laporan menyebut kombinasi yang dilewati beserta alasannya                                   | Orang 4                        |
+| E08 | Evaluasi                  | Hasil per cutoff mencakup AP, metrik pendukung, matriks kebingungan, rata-rata dan simpangan baku tiga seed, pengujian atribut, dan ablation. Sertakan hasil regresi jika dijalankan                              | Orang 4                        |
+| E09 | Audit kebocoran           | Hasil pemeriksaan bagian 9 tersedia. Setiap kegagalan disertai perbaikan atau batas kesimpulan yang terdampak                                                                                                     | Orang 3 dan 4                  |
+| E11 | Proposal                  | Seluruh kolom template terisi, termasuk 4–5 jurnal yang memenuhi syarat. Jenis tugas, diagram graf, label, dan keluaran model konsisten dengan Edge Classification pada busur `Enrollment`, dengan konfirmasi R09 | Semua, dikoordinasikan Orang 1 |
+| E12 | Reproduksi                | Anggota lain menjalankan ulang notebook dengan data, konfigurasi, lingkungan, dan manifest yang terdokumentasi. Selisih hasil berada dalam toleransi yang dilaporkan                                              | Semua                          |
+| E13 | Penyerahan                | Simpan bukti pengumpulan, commit pada `main`, presentasi, laporan, dan formulir AI sesuai tahap UAS                                                                                                               | Semua, dikoordinasikan Orang 1 |
 
 E10 adalah nomor lama untuk scraping kurikulum UNESA. Tim menunda pekerjaan itu agar dapat menyelesaikan sistem dengan OULAD. R19 tetap tercantum sebagai peluang nilai tambahan.
 
 Urutan eksperimen dimulai dari perbandingan awal Logistic Regression dan satu GNN pada cutoff 20%, dilanjutkan dengan perbandingan A/B/C untuk klasifikasi busur, lalu pengujian operator dan komponen graf. Regresi, kalibrasi, dashboard, dan operator lain seperti R-GCN dapat menyusul sesuai hasil audit dan anggaran. Catat hipotesis sebelum memperluas eksperimen.
+
+### Status berdasarkan artefak
+
+| ID  | Status                  | Bukti atau pekerjaan tersisa                                                                                                                                                                      |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E01 | Data tersedia           | Tujuh CSV OULAD terbaca. Notebook 01 mencatat ukuran dan checksum berkas.                                                                                                                         |
+| E02 | Selesai                 | [Notebook 01](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) memuat EDA tujuh CSV, audit data, dan EDA setelah preprocessing.                                                                 |
+| E03 | Implementasi selesai    | Notebook 01 memisahkan mahasiswa antarsplit dan mencocokkan label dengan pendaftaran. Waktu ketersediaan label lintas periode masih menjadi batas evaluasi.                                       |
+| E04 | Selesai                 | Snapshot fitur tersedia untuk cutoff 10%, 20%, dan 30%. Parameter transformasi diambil dari data latih.                                                                                           |
+| E05 | Selesai                 | [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) memeriksa 48 graf pada tiga cutoff dan menampilkan contoh satu pendaftaran. ENA memakai data latih dan validasi pada cutoff 20%.       |
+| E06 | Sebagian                | [Notebook 03](notebooks/03_EduGuard_Baseline_Tabular.ipynb) memuat Logistic Regression. Majority, XGBoost, dan MLP masih tercatat sebagai pembanding dalam rencana.                               |
+| E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Rekap_Operator_B3.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 berdasarkan AP validasi.                                                                         |
+| E08 | Selesai pada cutoff 20% | [Notebook 23](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb) membandingkan B3-O6 dan Logistic Regression pada set uji yang sama. Evaluasi model pada cutoff 10% dan 30% serta ablation masih terbuka. |
+| E09 | Sebagian                | Pemeriksaan mahasiswa antarsplit, cutoff fitur, dan konsistensi label sudah ada. Ketersediaan label pada tanggal prediksi lintas periode masih perlu dibuktikan untuk klaim evaluasi kronologis.  |
+| E11 | Selesai menurut tim     | Checklist proposal dicatat sebagai selesai berdasarkan konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                 |
+| E12 | Bukti diperlukan        | README mencatat urutan menjalankan notebook. Hasil reproduksi per anggota masih perlu dicatat.                                                                                                    |
+| E13 | Bukti diperlukan        | Bukti penyerahan, berkas laporan akhir, dan formulir mengikuti tahapan pengumpulan.                                                                                                               |
 
 ## 5. Data OULAD dan pengolahannya
 
@@ -309,20 +327,20 @@ Gunakan kamus ini untuk membangun graf pada E04–E07. Catat jumlah simpul dan b
 
 ### 7.1 Kamus node, kunci, dan konteks profil
 
-| Tipe node                 | Kunci                                             | Fitur input awal dan dimensi sebelum proyeksi                                                                                                    |
-| ------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Student | `id_student`                                      | Konstanta `1` (`d=1`); tanpa embedding ID terlatih. Profil yang berubah tidak disatukan ke node ini                                              |
-| Module | `code_module`                                     | One-hot kode kategori modul (`K_module`, termasuk unknown); bukan angka kontinu atau outcome modul                                               |
-| ModulePresentation | `(code_module, code_presentation)`                | `module_presentation_length` (`d=1`); konteks modul/periode melalui R2/R7                                                                        |
-| AcademicPeriod | `code_presentation`                               | Tahun numerik dan musim B/J (`d=1+K_season`); tanpa embedding periode unik terlatih                                                              |
-| LearningResource | `(code_module, code_presentation, id_site)`       | Konstanta `1` pada eksperimen cutoff 20%. Jenis melalui R12. |
-| Assessment | `(code_module, code_presentation, id_assessment)` | Konstanta `1` pada eksperimen cutoff 20%. Jenis melalui R11. |
-| Region | Nilai kategori `region` yang dinormalisasi        | One-hot `K_region`                                                                                                                               |
-| IMDBand | Nilai kategori `imd_band`                         | One-hot `K_imd`; missing bukan kategori deprivasi nyata                                                                                          |
-| EducationLevel | Nilai kategori `highest_education`                | One-hot `K_education`                                                                                                                            |
-| AssessmentType | `assessment_type`                                 | One-hot `K_assessment_type` (TMA/CMA/Exam sesuai data)                                                                                           |
-| ResourceType | `activity_type`                                   | One-hot `K_activity`                                                                                                                             |
-| FieldOfStudy | Label bidang dari sumber pemetaan modul           | One-hot `K_field`. Gunakan `unknown` untuk modul yang bidangnya belum terverifikasi                                                              |
+| Tipe node          | Kunci                                             | Fitur input awal dan dimensi sebelum proyeksi                                                       |
+| ------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Student            | `id_student`                                      | Konstanta `1` (`d=1`); tanpa embedding ID terlatih. Profil yang berubah tidak disatukan ke node ini |
+| Module             | `code_module`                                     | One-hot kode kategori modul (`K_module`, termasuk unknown); bukan angka kontinu atau outcome modul  |
+| ModulePresentation | `(code_module, code_presentation)`                | `module_presentation_length` (`d=1`); konteks modul/periode melalui R2/R7                           |
+| AcademicPeriod     | `code_presentation`                               | Tahun numerik dan musim B/J (`d=1+K_season`); tanpa embedding periode unik terlatih                 |
+| LearningResource   | `(code_module, code_presentation, id_site)`       | Konstanta `1` pada eksperimen cutoff 20%. Jenis melalui R12.                                        |
+| Assessment         | `(code_module, code_presentation, id_assessment)` | Konstanta `1` pada eksperimen cutoff 20%. Jenis melalui R11.                                        |
+| Region             | Nilai kategori `region` yang dinormalisasi        | One-hot `K_region`                                                                                  |
+| IMDBand            | Nilai kategori `imd_band`                         | One-hot `K_imd`; missing bukan kategori deprivasi nyata                                             |
+| EducationLevel     | Nilai kategori `highest_education`                | One-hot `K_education`                                                                               |
+| AssessmentType     | `assessment_type`                                 | One-hot `K_assessment_type` (TMA/CMA/Exam sesuai data)                                              |
+| ResourceType       | `activity_type`                                   | One-hot `K_activity`                                                                                |
+| FieldOfStudy       | Label bidang dari sumber pemetaan modul           | One-hot `K_field`. Gunakan `unknown` untuk modul yang bidangnya belum terverifikasi                 |
 
 Proyeksikan fitur tiap tipe dengan Linear/MLP `d_type → 64`. Pelajari pengodean kategori dari data latih saja. Simpan slot khusus untuk _missing_ dan _unknown_. Kategori yang baru terlihat di data uji masuk ke _unknown_. Jika metadata dinonaktifkan, catat apakah model mengisi slot dengan konstanta atau memakai satu fitur konstan bernilai `1`.
 
@@ -342,21 +360,21 @@ Pada skenario ketat, Student, LearningResource, dan Assessment masing-masing mem
 
 ### 7.2 Relasi graf dan arah balik
 
-| ID | Sumber | Relasi | Tujuan |
-| --- | --- | --- | --- |
-| R1 | Student | enrolls_in | ModulePresentation |
-| R2 | Module | offered_as | ModulePresentation |
-| R3 | ModulePresentation | provides | LearningResource |
-| R4 | ModulePresentation | has | Assessment |
-| R5 | Student | accesses | LearningResource |
-| R6 | Student | submits | Assessment |
-| R7 | ModulePresentation | held_in | AcademicPeriod |
-| R8 | Student | lives_in | Region |
-| R9 | Student | has_deprivation_band | IMDBand |
-| R10 | Student | has_prior_education | EducationLevel |
-| R11 | Assessment | is_of_type | AssessmentType |
-| R12 | LearningResource | is_of_type | ResourceType |
-| R13 | Module | belongs_to | FieldOfStudy |
+| ID  | Sumber             | Relasi               | Tujuan             |
+| --- | ------------------ | -------------------- | ------------------ |
+| R1  | Student            | enrolls_in           | ModulePresentation |
+| R2  | Module             | offered_as           | ModulePresentation |
+| R3  | ModulePresentation | provides             | LearningResource   |
+| R4  | ModulePresentation | has                  | Assessment         |
+| R5  | Student            | accesses             | LearningResource   |
+| R6  | Student            | submits              | Assessment         |
+| R7  | ModulePresentation | held_in              | AcademicPeriod     |
+| R8  | Student            | lives_in             | Region             |
+| R9  | Student            | has_deprivation_band | IMDBand            |
+| R10 | Student            | has_prior_education  | EducationLevel     |
+| R11 | Assessment         | is_of_type           | AssessmentType     |
+| R12 | LearningResource   | is_of_type           | ResourceType       |
+| R13 | Module             | belongs_to           | FieldOfStudy       |
 
 R1 adalah busur target Enrollment. R6 mencatat pengumpulan oleh Student, dengan mata kuliah dan periode pada kunci pendaftaran. Graf menambahkan 13 relasi balik dengan ID `rev_R1` hingga `rev_R13`. Label risiko disimpan pada R1 maju. Lihat [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) untuk diagram dan [definisi ontologi](notebooks/eduguard_ontology.py) untuk nama yang dipakai di kode.
 
@@ -399,7 +417,7 @@ Pada kandidat B, tabel berlaku di setiap lapisan. Pada C, hanya lapisan pertama 
 | O3  | R6 GATv2 pada semua blok HeteroConv                                                                          | Pengaruh cara memasukkan atribut asesmen ke attention/pesan                          |
 | O4  | R5 TransformerConv pada semua blok HeteroConv                                                                | Pengaruh menghilangkan GATv2 awal pada R5                                            |
 | O5  | R5 GATv2 pada semua blok HeteroConv                                                                          | Pengaruh mempertahankan GATv2 sepanjang kedalaman                                    |
-| O6  | R1 dan arah baliknya memakai GATv2 di semua blok HeteroConv                                                  | Menguji pengaruh operator pada hubungan mahasiswa dengan penyelenggaraan mata kuliah       |
+| O6  | R1 dan arah baliknya memakai GATv2 di semua blok HeteroConv                                                  | Menguji pengaruh operator pada hubungan mahasiswa dengan penyelenggaraan mata kuliah |
 | O7  | Usulan awal memakai GATv2 di semua blok HeteroConv untuk sepuluh relasi struktur dan profil, termasuk R8–R10 | Menguji perhatian pada struktur dan profil dengan operator R1/R5/R6 tetap seperti O0 |
 
 Cakupan O7 masih berupa usulan. Jika profil ikut diubah, hasil O7 mengukur perubahan gabungan pada struktur dan profil. Untuk memisahkan pengaruhnya, O7a dapat mengubah tujuh relasi nonprofil saja (R2/R3/R4/R7/R11/R12/R13). Catat pilihan dan hipotesis sebelum eksperimen.
@@ -420,11 +438,11 @@ Untuk operator berbasis perhatian, usulan awal memakai empat _head_, masing-masi
 
 Pada PyG standar, HGTConv menggunakan `x_dict` dan `edge_index_dict`. HGTConv dan SAGEConv tidak membaca langsung vektor numerik `edge_attr`. GATv2Conv dan TransformerConv dapat membacanya melalui `edge_dim`. Periksa argumen yang diteruskan ke setiap operator. Semua kandidat mendapat fitur busur Enrollment yang sama pada decoder, tanpa memasukkannya ke encoder pada perbandingan awal.
 
-| Kondisi kontrol              | Aturan                                                                                                                                          | Interpretasi                                                                                  |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Encoder tanpa atribut busur  | Samakan fitur simpul, struktur graf, dan kepala klasifikasi untuk A/B/C. Nonaktifkan atribut numerik R1, R5 dan R6                                  | Membandingkan arsitektur pada informasi yang sama                                             |
-| Encoder dengan atribut busur | Serahkan atribut R1, R5 dan R6 pada operator yang mendukungnya dengan aturan waktu yang sama                                                        | Mengukur kinerja konfigurasi lengkap. Selisih hasil dapat berasal dari akses terhadap atribut |
-| Penghapusan fitur            | Uji terpisah penghapusan atribut R5/R6, ringkasan interaksi pada busur pendaftaran, dan keduanya sekaligus. Sertakan mask dan fitur turunannya | Memisahkan kontribusi atribut busur dari ringkasan pada busur target                         |
+| Kondisi kontrol              | Aturan                                                                                                                                         | Interpretasi                                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Encoder tanpa atribut busur  | Samakan fitur simpul, struktur graf, dan kepala klasifikasi untuk A/B/C. Nonaktifkan atribut numerik R1, R5 dan R6                             | Membandingkan arsitektur pada informasi yang sama                                             |
+| Encoder dengan atribut busur | Serahkan atribut R1, R5 dan R6 pada operator yang mendukungnya dengan aturan waktu yang sama                                                   | Mengukur kinerja konfigurasi lengkap. Selisih hasil dapat berasal dari akses terhadap atribut |
+| Penghapusan fitur            | Uji terpisah penghapusan atribut R5/R6, ringkasan interaksi pada busur pendaftaran, dan keduanya sekaligus. Sertakan mask dan fitur turunannya | Memisahkan kontribusi atribut busur dari ringkasan pada busur target                          |
 
 Untuk relasi O2/O7 yang tidak memiliki atribut numerik, jalankan operator tanpa `edge_dim` atau catat konstanta yang dipakai. Jika tim memodifikasi HGT atau SAGE agar membaca atribut, beri nama varian itu dan uji dengan kontrol yang sama. Samakan anggaran pencarian, split, seed, fitur yang tersedia, decoder, loss, dan aturan pemilihan. Laporkan jumlah parameter dan waktu proses setiap model meskipun dimensi tersembunyinya sama-sama 64.
 
@@ -451,6 +469,7 @@ flowchart TD
     E --> H
     H --> O[Skor risiko per busur Enrollment]
 ```
+
 Usulan awal memakai _weighted cross-entropy_ dengan bobot kelas dari data latih, Adam dengan laju belajar `0.001`, _weight decay_ `0.0001`, dan dropout `0.3`. Latih model terpisah per cutoff dengan seed 42, 123, dan 2026. Batasi pelatihan hingga 200 epoch, hentikan setelah 20 epoch tanpa perbaikan AP validasi, dan simpan checkpoint dengan AP validasi tertinggi. Angka ini masih dapat berubah saat tim menetapkan protokol.
 
 Pilih _full-batch_ atau _neighbor sampling_ setelah mengukur ukuran graf dan memori. Jika memakai sampling, mulai dari kedua simpul ujung busur Enrollment yang menjadi target, lalu ambil tetangganya dari graf pada split dan cutoff yang sama. Catat jumlah tetangga per relasi dan lapisan. Pendaftaran tanpa interaksi tetap mendapat prediksi.
@@ -472,7 +491,7 @@ Pembagian data dan urutan eksperimen di bawah ini merupakan usulan. Saat riset d
 | Bagian                 | Periode usulan | Penggunaan                                                                          |
 | ---------------------- | -------------- | ----------------------------------------------------------------------------------- |
 | Latih                  | `2013B`        | Pelajari parameter model dan transformasi data, serta hitung bobot kelas            |
-| Validasi historis      | `2013J`        | Pilih model, checkpoint, dan threshold keputusan secara retrospektif                   |
+| Validasi historis      | `2013J`        | Pilih model, checkpoint, dan threshold keputusan secara retrospektif                |
 | Uji                    | `2014J`        | Evaluasi periode lebih baru setelah seluruh pilihan dikunci                         |
 | Di luar pembagian awal | `2014B`        | Hasil akhir periode ini belum tentu tersedia sebelum prediksi pertama pada data uji |
 
@@ -501,7 +520,7 @@ Saat inferensi, model boleh memakai hubungan antaranggota kelompok uji yang suda
 | 2     | A1–A4, B1–B4, C2–C4                                                            | Gunakan O0 pada B/C, dimensi 64, dan decoder yang sama. Untuk perbandingan arsitektur, gunakan kondisi encoder tanpa atribut busur pada bagian 7.6 |
 | 3     | Uji O0–O7 pada keluarga dan kedalaman terpilih berdasarkan validasi            | Ubah hanya komponen yang diuji. Jalankan satu kali tiap susunan yang identik per kondisi dan seed                                                  |
 | 4     | Ablation dan sensitivitas                                                      | Profil, reverse, R5/R6, atribut, uniform, nilai/jadwal, jika layak multitask                                                                       |
-| 5     | Tetapkan model dan threshold dari validasi, lalu evaluasi pada data uji           | Laporkan hasil uji dengan pilihan yang sudah dikunci                                                                                               |
+| 5     | Tetapkan model dan threshold dari validasi, lalu evaluasi pada data uji        | Laporkan hasil uji dengan pilihan yang sudah dikunci                                                                                               |
 
 Tahap 2 memerlukan 11 arsitektur × 3 cutoff × 3 seed = **99 pelatihan awal** jika semua kombinasi dijalankan. Perhitungan ini belum mencakup baseline, O1–O7, kondisi atribut tambahan, tuning, ablation, sensitivitas, atau regresi. Jika anggaran terbatas, tim dapat menyaring kandidat pada cutoff 20% dengan data validasi, lalu menguji kandidat terpilih pada 10/20/30%. Catat anggaran dan kombinasi yang benar-benar dijalankan.
 
@@ -511,18 +530,18 @@ Untuk setiap pelatihan, simpan hipotesis, konfigurasi pembanding, komponen yang 
 
 Empat pembandingnya adalah prediksi kelas mayoritas dari data latih, Logistic Regression, XGBoost, dan MLP tanpa hubungan graf. Gunakan pendaftaran, cutoff, dan aturan waktu yang sama dengan GNN. Jika tetangga memberi GNN informasi tambahan, catat informasi itu dan siapkan pembanding dengan ringkasan yang setara. Untuk baseline deterministik, laporkan satu hasil tanpa memberi kesan ada variasi pelatihan antarseed.
 
-| Ablation / perbandingan                | Apa yang diubah                                                                                                                                                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Reverse edges                          | Hilangkan seluruh rev_R1–rev_R13; tetap dukung node tanpa incoming message                                                                                                                                               |
-| Profil                                 | Hilangkan R8–R10 dan reverse/node terkait, serta salinan kategori profil pada busur pendaftaran jika ada                                                                                                                |
-| R5                                     | Hilangkan akses dan reverse                                                                                                                                                                                              |
-| R6                                     | Hilangkan pengumpulan dan reverse                                                                                                                                                                                        |
-| R5+R6                                  | Hilangkan keduanya sebagai varian tambahan                                                                                                                                                                               |
+| Ablation / perbandingan                | Apa yang diubah                                                                                                                                                                                                        |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reverse edges                          | Hilangkan seluruh rev_R1–rev_R13; tetap dukung node tanpa incoming message                                                                                                                                             |
+| Profil                                 | Hilangkan R8–R10 dan reverse/node terkait, serta salinan kategori profil pada busur pendaftaran jika ada                                                                                                               |
+| R5                                     | Hilangkan akses dan reverse                                                                                                                                                                                            |
+| R6                                     | Hilangkan pengumpulan dan reverse                                                                                                                                                                                      |
+| R5+R6                                  | Hilangkan keduanya sebagai varian tambahan                                                                                                                                                                             |
 | Jalur interaksi vs informasi interaksi | Pertahankan ringkasan pada busur pendaftaran saat menghapus R5/R6 untuk menguji jalur graf saja. Untuk menguji model tanpa informasi interaksi tersebut, hapus juga ringkasan dan fitur turunannya pada busur tersebut |
 | Atribut interaksi                      | Uji penghapusan atribut busur R5/R6 dan ringkasan interaksi pada busur `Enrollment`, masing-masing lalu bersama-sama. Periksa mask dan fitur turunan                                                                   |
-| Uniform operator                       | O1/O2 vs O0, pada kontrol input dan kapasitas yang dilaporkan                                                                                                                                                            |
-| Nilai / metadata jadwal                | Strict vs score-aware, serta jadwal dihilangkan jika perlu                                                                                                                                                               |
-| Single-task / multitask                | Populasi klasifikasi/input sama; tambahan loss regresi saja dengan query bebas future-submit                                                                                                                             |
+| Uniform operator                       | O1/O2 vs O0, pada kontrol input dan kapasitas yang dilaporkan                                                                                                                                                          |
+| Nilai / metadata jadwal                | Strict vs score-aware, serta jadwal dihilangkan jika perlu                                                                                                                                                             |
+| Single-task / multitask                | Populasi klasifikasi/input sama; tambahan loss regresi saja dengan query bebas future-submit                                                                                                                           |
 
 Untuk setiap ablation, catat hipotesis, keluarga model, kedalaman, operator, jumlah tipe dan anggota yang tersisa, serta fitur yang aktif. Sebutkan apakah fitur demografi tambahan seperti usia dan gender ikut dikeluarkan ketika menghapus profil. Jika hanya satu komponen berubah, penafsiran hasilnya berlaku untuk konfigurasi pembanding tersebut.
 
@@ -532,7 +551,7 @@ Untuk setiap ablation, catat hipotesis, keluarga model, kedalaman, operator, jum
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Average Precision (AP), kelas risiko     | Ukuran utama untuk memilih model pada validasi. Laporkan prevalensi kelas risiko. Gunakan definisi AP, bukan luas kurva PR dengan interpolasi trapesium |
 | Recall/Precision/F1 kelas risiko         | Kasus terlewat dan ketepatan peringatan                                                                                                                 |
-| Macro F1                                 | Rata-rata F1 kedua kelas. Gunakan untuk memilih threshold pada data validasi                                                                               |
+| Macro F1                                 | Rata-rata F1 kedua kelas. Gunakan untuk memilih threshold pada data validasi                                                                            |
 | ROC-AUC, Accuracy                        | Pendukung, tidak menggantikan AP                                                                                                                        |
 | Confusion matrix                         | Jumlah benar/salah pada threshold terkunci                                                                                                              |
 | MAE, RMSE, R²                            | Untuk regresi. Laporkan cakupan target. Hitung galat pada skala skor 0–100. R² tidak memiliki satuan                                                    |
@@ -548,23 +567,23 @@ Laporkan ukuran sampel, prevalensi, missingness, modul, dan eligibility setiap s
 
 Kebocoran informasi (_leakage_) terjadi jika model memakai informasi yang baru diketahui setelah waktu prediksi atau jika data uji ikut menentukan model. Simpan hasil setiap pemeriksaan. Jika pemeriksaan gagal, perbaiki sumber masalah atau batasi kesimpulan yang bergantung padanya.
 
-| Pemeriksaan        | Kriteria lulus                                                                                                                                                        |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pemeriksaan        | Kriteria lulus                                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Target pendaftaran | Setiap busur target memiliki satu label per pendaftaran; salinan balik tidak dihitung sebagai target kedua. `final_result`, `result_4class`, `risk_label`, dan turunannya hanya digunakan untuk supervisi atau evaluasi |
-| Withdrawal         | Tanggal/missingness withdrawal hanya untuk eligibility dan audit; tidak ada tanggal future withdrawal di input                                                        |
-| Batas event        | Aktivitas/submit pembentuk fitur dan edge tidak melewati as-of target                                                                                                 |
-| Node/katalog       | Resource/asesmen/jadwal memenuhi aturan ketersediaan; tidak mengambil seluruh katalog dari masa depan                                                                 |
-| Nilai              | Strict tidak memakai skor maupun statistik/availability mask aktual dari data akhir; sensitivitas ditandai asumsi                                                     |
-| Banked             | Banked tidak menjadi submit/score input utama; kebijakan pengecualian dan jumlahnya tercatat                                                                          |
-| Profil             | Konteks offering dipertahankan dan benar-benar difilter/masking dalam graf; tidak memakai profil terakhir global                                                      |
-| Lintas offering    | Seluruh event/metadata sumber memenuhi waktu kalender prediksi offering target                                                                                        |
-| Transformasi       | Imputer, scaler, vocabulary, padding policy, dan bobot kelas berasal dari train atau metadata yang sah                                                                |
-| Identitas/split    | Irisan mahasiswa antarsplit kosong, snapshot konsisten, tidak ada edge lintas split                                                                                   |
-| Graf/sampler       | Fitting hanya pada graf train; metadata kategori lokal tidak menghubungkan train ke test                                                                              |
-| Kematangan label   | Label yang dipakai untuk melatih dan memilih model sudah tersedia pada hari prediksi uji. Catat hasil pemeriksaan tumpang tindih 2013B/2013J                          |
-| Query regresi      | Kandidat berasal dari informasi saat cutoff, tanpa seleksi future submit/score; target dan turunannya tertutup                                                        |
-| Pemilihan          | Arsitektur, epoch, hyperparameter dan threshold dipilih dengan validation; test tidak dipakai tuning                                                                  |
-| Sumber data        | Setiap sampel, fitur, dan label pada eksperimen UAS dapat ditelusuri ke OULAD atau dokumentasi pemetaan modul OULAD                                                   |
+| Withdrawal         | Tanggal/missingness withdrawal hanya untuk eligibility dan audit; tidak ada tanggal future withdrawal di input                                                                                                          |
+| Batas event        | Aktivitas/submit pembentuk fitur dan edge tidak melewati as-of target                                                                                                                                                   |
+| Node/katalog       | Resource/asesmen/jadwal memenuhi aturan ketersediaan; tidak mengambil seluruh katalog dari masa depan                                                                                                                   |
+| Nilai              | Strict tidak memakai skor maupun statistik/availability mask aktual dari data akhir; sensitivitas ditandai asumsi                                                                                                       |
+| Banked             | Banked tidak menjadi submit/score input utama; kebijakan pengecualian dan jumlahnya tercatat                                                                                                                            |
+| Profil             | Konteks offering dipertahankan dan benar-benar difilter/masking dalam graf; tidak memakai profil terakhir global                                                                                                        |
+| Lintas offering    | Seluruh event/metadata sumber memenuhi waktu kalender prediksi offering target                                                                                                                                          |
+| Transformasi       | Imputer, scaler, vocabulary, padding policy, dan bobot kelas berasal dari train atau metadata yang sah                                                                                                                  |
+| Identitas/split    | Irisan mahasiswa antarsplit kosong, snapshot konsisten, tidak ada edge lintas split                                                                                                                                     |
+| Graf/sampler       | Fitting hanya pada graf train; metadata kategori lokal tidak menghubungkan train ke test                                                                                                                                |
+| Kematangan label   | Label yang dipakai untuk melatih dan memilih model sudah tersedia pada hari prediksi uji. Catat hasil pemeriksaan tumpang tindih 2013B/2013J                                                                            |
+| Query regresi      | Kandidat berasal dari informasi saat cutoff, tanpa seleksi future submit/score; target dan turunannya tertutup                                                                                                          |
+| Pemilihan          | Arsitektur, epoch, hyperparameter dan threshold dipilih dengan validation; test tidak dipakai tuning                                                                                                                    |
+| Sumber data        | Setiap sampel, fitur, dan label pada eksperimen UAS dapat ditelusuri ke OULAD atau dokumentasi pemetaan modul OULAD                                                                                                     |
 
 Saat implementasi, uji perilaku graf dengan kasus berikut.
 
@@ -589,11 +608,11 @@ Identitas berikut mengikuti halaman pertama proposal. Periksa ejaan dan NIM sebe
 
 Gunakan repo resmi yang tercantum di awal README pada revisi proposal dan pengumpulan kemajuan. Pastikan keempat anggota tergabung sesuai R14.
 
-| Penanggung jawab | Bagian template                                                                                                                                     | Pekerjaan dan serah-terima                                                                                                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Orang 1          | Informasi Umum Proyek: identitas/URL GitHub, Judul, Permasalahan Graf, Revisi?, Pertanyaan penelitian, Deskripsi Rumusan masalah, Tujuan, Referensi | Menulis narasi SIKAT/VINESA, pertanyaan dan tujuan; memilih 4–5 jurnal sesuai ketentuan; memeriksa riwayat kompetisi; menyatukan proposal dan memeriksa isian administratif                     |
-| Orang 2          | Informasi Detil Dataset Tabular/Graf: sumber, fitur awal, dan aspek khusus OULAD                                                                    | Menyiapkan catatan sumber tujuh tabel, kamus data, dan hasil EDA. Menyerahkan kunci penggabungan serta temuan kualitas data kepada Orang 3                                                      |
-| Orang 3          | Ontologi/Topologi: Jenis simpul/busur, Fitur simpul, Jumlah Fitur, Ilustrasi; Desain dan Alasan pra-proses                                          | Menghasilkan snapshot, fitur, graf, diagram ontologi dan dimensi aktual; menyerahkan tensor serta manifest split/cutoff ke Orang 4                                                              |
+| Penanggung jawab | Bagian template                                                                                                                                     | Pekerjaan dan serah-terima                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Orang 1          | Informasi Umum Proyek: identitas/URL GitHub, Judul, Permasalahan Graf, Revisi?, Pertanyaan penelitian, Deskripsi Rumusan masalah, Tujuan, Referensi | Menulis narasi SIKAT/VINESA, pertanyaan dan tujuan; memilih 4–5 jurnal sesuai ketentuan; memeriksa riwayat kompetisi; menyatukan proposal dan memeriksa isian administratif                    |
+| Orang 2          | Informasi Detil Dataset Tabular/Graf: sumber, fitur awal, dan aspek khusus OULAD                                                                    | Menyiapkan catatan sumber tujuh tabel, kamus data, dan hasil EDA. Menyerahkan kunci penggabungan serta temuan kualitas data kepada Orang 3                                                     |
+| Orang 3          | Ontologi/Topologi: Jenis simpul/busur, Fitur simpul, Jumlah Fitur, Ilustrasi; Desain dan Alasan pra-proses                                          | Menghasilkan snapshot, fitur, graf, diagram ontologi dan dimensi aktual; menyerahkan tensor serta manifest split/cutoff ke Orang 4                                                             |
 | Orang 4          | Rencana Metode: Desain/Alasan MESSAGE, Lapisan/Alasan GNN, Desain/Alasan post-proses, Ilustrasi arsitektur; Langkah Pengerjaan                      | Menghasilkan eksplorasi A/B/C 1–4 layer, O0–O7, kepala klasifikasi busur, baseline, pelatihan, kontrol atribut, metrik/ablation dan narasi inductive; memeriksa protokol waktu bersama Orang 3 |
 
 Orang 2 dan 3 menyepakati kunci penggabungan serta data yang tersedia pada tiap cutoff. Orang 3 menyerahkan kamus 12 tipe simpul dan 26 tipe busur, manifest fitur dan mask untuk busur pendaftaran dan busur R5/R6, konteks profil, serta ukuran tensor. Orang 4 mencocokkannya dengan masukan operator dan menyimpan konfigurasi serta log pembanding.
@@ -610,49 +629,7 @@ Orang 3 dan 4 bersama-sama memeriksa waktu ketersediaan label, tanggal prediksi 
 | Kemajuan      | Asinkron | **9–10 Desember 2026**  | **16–17 Desember 2026** |
 | Laporan Akhir | Luring   | **16–17 Desember 2026** | Tidak dicantumkan       |
 
-Jam, sesi kelas, dan tautan pengumpulan mengikuti pengumuman Google Classroom. Tim memerlukan persetujuan judul sebelum mulai mengerjakan proyek.
-
-### 11.2 Checklist proposal
-
-- [ ] Kelas, identitas/NIM, judul, URL GitHub, dan status revisi terisi.
-- [ ] Pertanyaan payung dan tujuan menyebut risiko pada busur `Enrollment`. Kelas risiko mencakup `Fail` dan `Withdrawn`.
-- [ ] Empat–lima jurnal internasional tahun ≥2020, penerbit selain MDPI, disertai judul, DOI, dan uraian relevansinya.
-- [ ] Sumber, proses akuisisi, atribut/deskripsi/tipe data, serta aspek khusus dataset terisi sesuai template.
-- [ ] Ukuran EDA berasal dari perhitungan. Yang belum dihitung ditandai belum tersedia dan ditindaklanjuti; jangan mengisi angka perkiraan sebagai hasil.
-- [ ] Diagram memuat 12 tipe simpul dan 13 relasi maju beserta arah balik. Kamus fitur menjelaskan fitur busur pendaftaran, atribut R5/R6, mask, dan dimensi yang masih berupa usulan.
-- [ ] Pra-proses, MESSAGE, operator/layer/skip, post-proses, alasan desain, langkah latih, metrik, dan kategori learning terisi.
-- [ ] Pemeriksaan ketentuan topik kompetisi dicatat; ambiguitas dibawa ke paparan proposal.
-- [ ] Kolom jenis masalah menjelaskan **Edge Classification** pada busur pendaftaran dan penerimaan R09 dikonfirmasi kepada Pak Ibnu.
-- [ ] Proposal dipaparkan sesuai jadwal; status persetujuan judul dicatat.
-
-### 11.3 Checklist kemajuan
-
-- [ ] Laporan sesuai template dan tautan GitHub dikumpulkan melalui Google Classroom pada rentang resmi.
-- [ ] Seluruh anggota tergabung; source code dalam notebook, README, dan visualisasi mentah tersedia.
-- [ ] Setiap pekerjaan aktif pada bagian 4 memiliki bukti kemajuan atau catatan kendala.
-- [ ] Waktu commit terakhir pada `main` dan bukti pengumpulan disimpan.
-
-### 11.4 Checklist eksperimen dan laporan akhir
-
-- [ ] E01–E09 menghasilkan artefak yang dapat diperiksa; semua kegagalan audit yang memengaruhi hasil diselesaikan.
-- [ ] Protokol final, cakupan A/B/C/O0–O7, kontrol atribut, ablation dan status regresi sesuai run nyata; tidak ada hasil simulasi yang dilaporkan sebagai hasil.
-- [ ] Label maturity, mahasiswa disjoint, konteks profil dan as-of lintas offering diaudit; keterbatasan score-aware dibedakan dari strict temporal.
-- [ ] Model dinilai pada sampel test yang sama, dengan cutoff 10/20/30% dan hari aktualnya, konfigurasi, seed, serta ukuran sampel yang jelas.
-- [ ] Anggota lain berhasil menjalankan ulang notebook sesuai README; catat keterbatasan reproduksi bila ada.
-- [ ] Masukan proposal/kemajuan ditangani sesuai rentang revisi resmi.
-- [ ] Presentasi hasil, soft copy, hardcopy laporan akhir, dan formulir penggunaan Generative/Agentic AI tersedia sesuai ketentuan.
-- [ ] Laporan mengikuti template akhir yang telah diperiksa tim; seluruh klaim hasil didukung eksperimen yang benar-benar dijalankan.
-
-## 12. Urutan implementasi
-
-1. Notebook 01 mengolah tujuh CSV OULAD menjadi snapshot dengan fitur dan label terpisah. Notebook 02 membangun graf per mata kuliah, periode, dan split, lalu menjalankan ENA.
-2. Notebook 03 melatih Logistic Regression. Notebook 04–14 membandingkan arsitektur dan kedalaman pada cutoff 20%, lalu 15–21 menguji perubahan operator pada B3.
-3. Notebook 22 memilih B3–O6 berdasarkan AP validasi. Notebook 23 memakai checkpoint dan threshold yang telah dipilih untuk menilai B3–O6 dan Logistic Regression pada set uji cutoff 20%.
-4. Evaluasi model pada cutoff 10% dan 30% serta ablation tercatat sebagai kelanjutan eksperimen.
-
-Urutan file untuk menjalankan ulang eksperimen ada di [README](README.md).
-
-## 13. Referensi dan tautan kerja
+## 13. Referensi
 
 ### 13.1 Kandidat jurnal untuk proposal
 
@@ -693,37 +670,28 @@ Gunakan rujukan berikut untuk menjelaskan pilihan arsitektur dan implementasi. S
 
 Tim menggunakan panduan desain eksperimen, GNN, dan pemeriksaan referensi saat menyusun rancangan. Catat penggunaan AI pada formulir UAS. Rujukan perangkat pendukung adalah Kassis, Agarwal, He, Patel, dan Brueckner (2026), _Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents_. [DOI 10.48550/arXiv.2609.00065](https://doi.org/10.48550/arXiv.2609.00065).
 
-## 14. Keputusan yang masih diperlukan
+## 14. Pekerjaan yang masih terbuka
 
-Eksperimen hingga notebook 23 memakai Edge Classification pada busur Enrollment. Tabel ini menyimpan catatan keputusan dari tahap proposal dan pekerjaan yang masih perlu diperiksa.
-
-| Kapan                          | Pokok                                                                                              | Tindakan tim                                                                                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Saat riset dimulai             | Protokol eksperimen dan validasi temporal                                                          | Tim memfinalkan protokol bersama setelah audit awal dan sebelum evaluasi uji                                                                   |
-| Sebelum menetapkan split       | Periode 2013B/2013J/2014J dan pengecualian awal 2014B                                              | Periksa tumpang tindih, tanggal awal dan akhir, waktu ketersediaan label, serta cakupan modul. Ubah split atau batasi klaim jika diperlukan    |
-| Sebelum membuat fitur          | Waktu rilis nilai, metadata, dan perubahan profil                                                  | Tetapkan sumber waktu yang dapat diaudit. Gunakan aturan _strict_ untuk analisis utama dan tuliskan asumsi _score-aware_ secara terpisah       |
-| Sebelum menjalankan eksperimen | Cakupan O7, hyperparameter, jumlah head, horizon regresi, penyebut coverage, dan jendela aktivitas | Tetapkan pilihan dalam konfigurasi. Beri nama dan hipotesis untuk setiap alternatif                                                            |
-| Sebelum memakai R13            | BidangKeilmuan                                                                                     | Simpan sumber pemetaan modul atau tandai bidang sebagai `unknown`                                                                              |
-| Setelah pengolahan data        | Statistik data, jumlah simpul dan busur, `K_*`, `d_E`, mask, dan cakupan regresi         | Isi dari manifest dan hasil audit pada tiap split dan cutoff                                                                                   |
-| Saat melaporkan kemajuan       | Implementasi GNN, pelatihan, pemilihan model, reproduksi, dan pengumpulan                          | Tautkan bukti untuk setiap pekerjaan yang telah selesai                                                                                        |
-| Sebelum pengumpulan proposal   | Identitas dan pembagian peran                                                                      | Periksa nama dan NIM di bagian 10, pasangkan peran Orang 1–4 dengan nama anggota, dan cantumkan repo resmi pada proposal                       |
-| Sebelum pengumpulan proposal   | Persetujuan judul, ketentuan kompetisi R11, dan pencarian dataset Indonesia                        | Simpan bukti persetujuan, hasil penelusuran topik, serta alasan memakai OULAD                                                                  |
-| Sebelum setiap pengumpulan     | Sesi, jam, tautan, dan lampiran                                                                    | Periksa Classroom, template kemajuan atau akhir, dan formulir AI sesuai tahap                                                                  |
-| Sesudah tim memeriksa README   | Proposal dan tiga slide                                                                            | Gunakan hasil telaah proposal untuk menyunting bagian yang terdampak oleh perubahan busur target. Selaraskan tiga slide pada tahap berikutnya |
+| Pekerjaan                         | Tindak lanjut                                                                          |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| Evaluasi cutoff 10% dan 30%       | Gunakan snapshot yang sudah tersedia, lalu laporkan hasil uji per cutoff.              |
+| Ablation dan analisis kesalahan   | Catat komponen yang diuji serta pengaruhnya pada hasil.                                |
+| Ketersediaan label lintas periode | Pertahankan batas klaim retrospektif sampai waktu ketersediaan label dapat dibuktikan. |
+| Reproduksi                        | Catat hasil eksekusi ulang anggota lain, versi lingkungan, dan selisih yang ditemukan. |
+| Penyerahan akhir                  | Simpan laporan, presentasi, formulir AI, dan bukti pengumpulan sesuai ketentuan.       |
 
 ## 15. Perubahan dari rancangan awal
 
 Perbandingan berikut menjelaskan mengapa notebook EDA lama, proposal awal, dan rancangan saat ini menyebut model serta cutoff yang berbeda.
 
-| Temuan lama                                                                            | Perbaikan                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rancangan sebelumnya memakai simpul Pendaftaran untuk Node Prediction                              | Pilihan terbaru adalah Edge Classification pada busur Enrollment. Fitur dan label mengikuti kunci pendaftaran                  |
-| README awal menetapkan dua lapisan GraphSAGE. Proposal awal menetapkan dua lapisan HGT | Bandingkan A/B/C pada kedalaman 1–4. C1 sama dengan B1 sehingga ada 11 konfigurasi unik                                                                                                    |
-| README awal memakai hari 28/56/84. Proposal sudah memakai persentase durasi            | Gunakan 10/20/30% untuk eksperimen utama. Simpan hasil hari tetap sebagai EDA lama                                                                                                         |
-| Rancangan awal memakai 12 komponen pendaftaran                                         | Usulan baru memuat 19 komponen dasar sebelum tambahan dan mask. R5 memiliki lima atribut dasar dan R6 memiliki empat                                                                       |
-| Waktu ketersediaan skor belum dirinci                                                  | Analisis utama menutup skor dengan waktu rilis tak diketahui. Sensitivitas memakai asumsi rilis eksplisit. Simpan skor mentah, urutan, rata-rata tertimbang teramati, dan cakupan bobot    |
-| Profil kategori bersifat opsional                                                      | Skema inti mencakup tipe profil, jenis asesmen dan sumber belajar, serta bidang keilmuan. Profil mengikuti pendaftaran dan hari prediksi                                                   |
-| HGT disebut opsi lanjutan                                                              | HGT, HeteroConv, hybrid dibandingkan dengan kontrol input atribut; O0–O7 dan cakupan O7 eksplisit                                                                                          |
+| Temuan lama                                                                            | Perbaikan                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rancangan sebelumnya memakai simpul Pendaftaran untuk Node Prediction                  | Pilihan terbaru adalah Edge Classification pada busur Enrollment. Fitur dan label mengikuti kunci pendaftaran                                                                                 |
+| README awal menetapkan dua lapisan GraphSAGE. Proposal awal menetapkan dua lapisan HGT | Bandingkan A/B/C pada kedalaman 1–4. C1 sama dengan B1 sehingga ada 11 konfigurasi unik                                                                                                       |
+| README awal memakai hari 28/56/84. Proposal sudah memakai persentase durasi            | Gunakan 10/20/30% untuk eksperimen utama. Simpan hasil hari tetap sebagai EDA lama                                                                                                            |
+| Rancangan awal memakai 12 komponen pendaftaran                                         | Usulan baru memuat 19 komponen dasar sebelum tambahan dan mask. R5 memiliki lima atribut dasar dan R6 memiliki empat                                                                          |
+| Waktu ketersediaan skor belum dirinci                                                  | Analisis utama menutup skor dengan waktu rilis tak diketahui. Sensitivitas memakai asumsi rilis eksplisit. Simpan skor mentah, urutan, rata-rata tertimbang teramati, dan cakupan bobot       |
+| Profil kategori bersifat opsional                                                      | Skema inti mencakup tipe profil, jenis asesmen dan sumber belajar, serta bidang keilmuan. Profil mengikuti pendaftaran dan hari prediksi                                                      |
+| HGT disebut opsi lanjutan                                                              | HGT, HeteroConv, hybrid dibandingkan dengan kontrol input atribut; O0–O7 dan cakupan O7 eksplisit                                                                                             |
 | Evaluasi dan penghapusan komponen terbatas                                             | Pilih model dengan AP validasi. Pilih threshold dengan Macro F1, lalu recall jika seri. Rencana penuh mencakup tiga seed dan 99 pelatihan arsitektur awal. Rincian ablation ada di bagian 8.4 |
-| Pembagian periode awal belum menjelaskan kapan label tersedia                          | Periksa tumpang tindih 2013B/2013J, waktu ketersediaan label, pemisahan mahasiswa, dan tanggal prediksi tiap penyelenggaraan sebelum menetapkan split                                      |
-
+| Pembagian periode awal belum menjelaskan kapan label tersedia                          | Periksa tumpang tindih 2013B/2013J, waktu ketersediaan label, pemisahan mahasiswa, dan tanggal prediksi tiap penyelenggaraan sebelum menetapkan split                                         |
