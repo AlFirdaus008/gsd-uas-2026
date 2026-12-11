@@ -1,10 +1,12 @@
 # EduGuard: Deteksi Dini Risiko Kegagalan Akademik Mahasiswa Menggunakan Heterogeneous Graph Neural Network sebagai Prototipe Pendukung Early Warning System UNESA
 
+![Graf satu pendaftaran BBB 2013B dengan edge maju dan edge balik](outputs/ena/contoh_graf_pendaftaran_BBB_2013B.png)
+
 EduGuard adalah proyek Ujian Akhir Semester (UAS) mata kuliah Graf Sains Data, Program Studi S1 Sains Data, Universitas Negeri Surabaya (UNESA). Prototipe ini memperkirakan risiko mahasiswa gagal atau mengundurkan diri dari mata kuliah yang masih diikutinya pada hari prediksi.
 
 Kami menggunakan Open University Learning Analytics Dataset (OULAD). Riwayat akses materi dan pengumpulan tugas hingga hari prediksi digunakan untuk membentuk graf. Model memberi skor risiko pada setiap pendaftaran, yang diwakili oleh edge `Enrollment` (R1) dari `Student` ke `ModulePresentation`. Kelas berisiko mencakup `Fail` dan `Withdrawn`.
 
-Kami membandingkan model graf dengan Logistic Regression yang memakai ringkasan aktivitas dalam bentuk tabel.
+Kami membandingkan model graf dengan tiga model tabular yang memakai fitur per pendaftaran: Logistic Regression, XGBoost, dan Multilayer Perceptron (MLP).
 
 [Proposal UAS](docs/GSD-Proposal.docx) | [Project Overview](PROJECT_OVERVIEW.md)
 
@@ -31,22 +33,22 @@ Perbandingan awal mencakup **11 konfigurasi**. HeteroConv pada keluarga B dan C 
 | O6   | O0 dengan `GATv2Conv` pada R1 di semua lapis.                                                                                                                                           |
 | O7   | O0 dengan `GATv2Conv` pada 10 relasi struktur dan profil di semua lapis.                                                                                                                |
 
-Pengaturan berlaku juga pada edge balik tiap relasi. B3-O0 dipakai di kedua tahap, sehingga totalnya **18 konfigurasi GNN**. Masing-masing dijalankan dengan seed 42, 123, dan 2026, sehingga ada **54 pelatihan GNN**. Logistic Regression menjadi baseline tabular untuk perbandingan hasil.
+Pengaturan berlaku juga pada edge balik tiap relasi. B3-O0 dipakai di kedua tahap, sehingga totalnya **18 konfigurasi GNN**. Masing-masing dijalankan dengan seed 42, 123, dan 2026, sehingga ada **54 pelatihan GNN**.
 
 ## Hasil Cutoff 20%
 
-B3–O0 meraih AP validasi rata-rata **0,6383** pada perbandingan awal arsitektur dan kedalaman. Setelah O0–O7 dibandingkan pada HeteroConv tiga lapis, **B3–O6** terpilih dengan AP validasi **0,6556**. O6 memakai GATv2Conv pada relasi Enrollment dan arah baliknya di ketiga lapisan. [Rekap validasi](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
+B3–O0 meraih AP validasi rata-rata **0,6382** pada perbandingan awal arsitektur dan kedalaman. Setelah O0–O7 dibandingkan pada HeteroConv tiga lapis, **B3–O6** terpilih dengan AP validasi **0,6550**. O6 memakai GATv2Conv pada relasi Enrollment dan arah baliknya di ketiga lapisan. [Rekap validasi](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
 
-| Metrik uji             | B3–O6 (rata-rata ± SD) | Logistic Regression |
-| ---------------------- | ---------------------: | ------------------: |
-| Average Precision (AP) |        0,6590 ± 0,0020 |              0,6205 |
-| ROC AUC                |        0,7470 ± 0,0006 |              0,7154 |
-| Accuracy               |        0,6989 ± 0,0017 |              0,6618 |
-| Macro F1               |        0,6822 ± 0,0002 |              0,6474 |
-| Precision kelas risiko |        0,5908 ± 0,0048 |              0,5412 |
-| Recall kelas risiko    |        0,6290 ± 0,0130 |              0,6156 |
+| Metrik uji             |           B3-O6 | Logistic Regression |         XGBoost |     MLP Tabular |
+| ---------------------- | --------------: | ------------------: | --------------: | --------------: |
+| Average Precision (AP) | 0,6590 ± 0,0020 |              0,6205 | 0,6046 ± 0,0027 | 0,6226 ± 0,0024 |
+| ROC AUC                |          0,7470 |              0,7154 |          0,6960 |          0,7169 |
+| Accuracy               |          0,6989 |              0,6618 |          0,6717 |          0,6693 |
+| Macro F1               |          0,6822 |              0,6474 |          0,6387 |          0,6518 |
+| Precision kelas risiko |          0,5908 |              0,5412 |          0,5697 |          0,5539 |
+| Recall kelas risiko    |          0,6290 |              0,6156 |          0,4963 |          0,5982 |
 
-Hasil B3–O6 diringkas dari tiga seed pada 8.149 pendaftaran uji. Evaluasi model pada cutoff 10% dan 30% masih direncanakan. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji/ringkasan_uji.csv)
+Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6, XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv) Evaluasi pada cutoff 10% dan 30% masih direncanakan.
 
 ## Notebook
 
@@ -75,12 +77,15 @@ Hasil B3–O6 diringkas dari tiga seed pada 8.149 pendaftaran uji. Evaluasi mode
 | [21_HeteroConv-O7_3L.ipynb](notebooks/21_HeteroConv-O7_3L.ipynb)                             | B3–O7           |     ✓      |  -  |    O7    | -                                                     |
 | [22_Rekap_Operator_B3.ipynb](notebooks/22_Rekap_Operator_B3.ipynb)                           | -               |     -      |  -  |    -     | Rekap validasi dan pemilihan konfigurasi B3           |
 | [23_Evaluasi_Uji_Cutoff_20.ipynb](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb)                 | -               |     -      |  -  |    -     | Evaluasi uji cutoff 20%                               |
+| [24_Baseline_XGBoost.ipynb](notebooks/24_Baseline_XGBoost.ipynb)                             | -               |     -      |  -  |    -     | Pelatihan dan evaluasi XGBoost                        |
+| [25_Baseline_MLP_Tabular.ipynb](notebooks/25_Baseline_MLP_Tabular.ipynb)                     | -               |     -      |  -  |    -     | Pelatihan MLP dan rekap uji empat model               |
 
 ## Urutan menjalankan
 
-| Tahap                    | Nomor notebook                                       |
-| ------------------------ | ---------------------------------------------------- |
-| Data, graf, dan baseline | 01 → 02 → 03                                         |
-| Arsitektur dan kedalaman | 04 → 08 → 12 → 09 → 05 → 10 → 06 → 13 → 11 → 07 → 14 |
-| Variasi operator         | 15–21                                                |
-| Rekap validasi dan uji   | 22 → 23                                              |
+| Tahap                                   | Nomor notebook                                       |
+| --------------------------------------- | ---------------------------------------------------- |
+| Data, graf, dan baseline                | 01 → 02 → 03                                         |
+| Arsitektur dan kedalaman                | 04 → 08 → 12 → 09 → 05 → 10 → 06 → 13 → 11 → 07 → 14 |
+| Variasi operator                        | 15–21                                                |
+| Rekap validasi dan uji                  | 22 → 23                                              |
+| Baseline tabular tambahan dan rekap uji | 24 → 25                                              |

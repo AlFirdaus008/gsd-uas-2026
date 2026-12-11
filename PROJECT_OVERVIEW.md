@@ -12,19 +12,21 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 | EDA, preprocessing, dan konstruksi graf | Notebook 01–02 menghasilkan snapshot 10%, 20%, dan 30%. ENA pada notebook 02 membahas topologi, sparsity, sentralitas, komunitas, dan perbedaan label pada pendaftaran yang berbagi materi di cutoff 20%.                                 |
 | Arsitektur dan kedalaman                | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3–O0 memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6382).                                                                                                      |
 | Operator per relasi                     | Notebook 15–22 membandingkan O0–O7 pada B3. Bersama tahap arsitektur, rekap memuat 18 konfigurasi GNN dan 54 pelatihan. B3–O6 terpilih dengan rata-rata AP validasi 0,6550 dari seed 42, 123, dan 2026. Selisihnya 0,0168 terhadap B3–O0. |
-| Evaluasi cutoff 20%                     | Notebook 23 mengevaluasi B3–O6 dan Logistic Regression pada 8.149 pendaftaran uji. Prevalensi risiko sebesar 37,32%.                                                                                                                      |
+| Evaluasi cutoff 20% | Notebook 23 membandingkan B3-O6 dengan Logistic Regression. Notebook 24 menambah XGBoost dan notebook 25 menambah MLP serta merekap hasil uji empat model. Set uji berisi 8.149 pendaftaran dengan prevalensi risiko 37,32%. |
 | Pekerjaan berikutnya                    | Evaluasi model pada cutoff 10% dan 30%, ablation, dan analisis kesalahan.                                                                                                                                                                 |
 
-| Metrik uji             | B3–O6 (rata-rata ± SD) | Logistic Regression |
-| ---------------------- | ---------------------: | ------------------: |
-| Average Precision (AP) |        0,6590 ± 0,0020 |              0,6205 |
-| ROC AUC                |        0,7470 ± 0,0006 |              0,7154 |
-| Accuracy               |        0,6989 ± 0,0017 |              0,6618 |
-| Macro F1               |        0,6822 ± 0,0002 |              0,6474 |
-| Precision kelas risiko |        0,5908 ± 0,0048 |              0,5412 |
-| Recall kelas risiko    |        0,6290 ± 0,0130 |              0,6156 |
+| Metrik uji | B3-O6 | Logistic Regression | XGBoost | MLP Tabular |
+| --- | ---: | ---: | ---: | ---: |
+| Average Precision (AP) | 0,6590 ± 0,0020 | 0,6205 | 0,6046 ± 0,0027 | 0,6226 ± 0,0024 |
+| ROC AUC | 0,7470 | 0,7154 | 0,6960 | 0,7169 |
+| Accuracy | 0,6989 | 0,6618 | 0,6717 | 0,6693 |
+| Macro F1 | 0,6822 | 0,6474 | 0,6387 | 0,6518 |
+| Precision kelas risiko | 0,5908 | 0,5412 | 0,5697 | 0,5539 |
+| Recall kelas risiko | 0,6290 | 0,6156 | 0,4963 | 0,5982 |
 
-AP memakai skor model secara langsung. Accuracy, Macro F1, precision, dan recall memakai kelas prediksi setelah threshold dari validasi diterapkan. SD pada tabel adalah simpangan baku antarseed B3–O6 pada set uji yang sama. [Rekap validasi](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv) · [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji/ringkasan_uji.csv)
+Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6, XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv)
+
+AP dan ROC AUC dihitung dari skor risiko. Accuracy, Macro F1, precision, dan recall dihitung dari kelas prediksi setelah threshold dari data validasi diterapkan. [Rekap validasi GNN](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
 
 ## 1. Tujuan dan ruang lingkup
 
@@ -191,9 +193,9 @@ Urutan eksperimen dimulai dari perbandingan awal Logistic Regression dan satu GN
 | E03 | Implementasi selesai    | Notebook 01 memisahkan mahasiswa antarsplit dan mencocokkan label dengan pendaftaran. Waktu ketersediaan label lintas periode masih menjadi batas evaluasi.                                       |
 | E04 | Selesai                 | Snapshot fitur tersedia untuk cutoff 10%, 20%, dan 30%. Parameter transformasi diambil dari data latih.                                                                                           |
 | E05 | Selesai                 | [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) memeriksa 48 graf pada tiga cutoff dan menampilkan contoh satu pendaftaran. ENA memakai data latih dan validasi pada cutoff 20%.       |
-| E06 | Sebagian                | [Notebook 03](notebooks/03_EduGuard_Baseline_Tabular.ipynb) memuat Logistic Regression. Majority, XGBoost, dan MLP masih tercatat sebagai pembanding dalam rencana.                               |
+| E06 | Sebagian | Logistic Regression, XGBoost, dan MLP sudah diuji pada cutoff 20% di notebook 03, 24, dan 25. Prediksi kelas mayoritas masih tercatat dalam rencana. |
 | E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Rekap_Operator_B3.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 berdasarkan AP validasi.                                                                         |
-| E08 | Selesai pada cutoff 20% | [Notebook 23](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb) membandingkan B3-O6 dan Logistic Regression pada set uji yang sama. Evaluasi model pada cutoff 10% dan 30% serta ablation masih terbuka. |
+| E08 | Selesai pada cutoff 20% | [Notebook 25](notebooks/25_Baseline_MLP_Tabular.ipynb) merekap hasil uji B3-O6 dan tiga model tabular. Evaluasi cutoff 10% dan 30% serta ablation masih terbuka. |
 | E09 | Sebagian                | Pemeriksaan mahasiswa antarsplit, cutoff fitur, dan konsistensi label sudah ada. Ketersediaan label pada tanggal prediksi lintas periode masih perlu dibuktikan untuk klaim evaluasi kronologis.  |
 | E11 | Selesai menurut tim     | Checklist proposal dicatat sebagai selesai berdasarkan konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                 |
 | E12 | Bukti diperlukan        | README mencatat urutan menjalankan notebook. Hasil reproduksi per anggota masih perlu dicatat.                                                                                                    |
@@ -528,7 +530,7 @@ Untuk setiap pelatihan, simpan hipotesis, konfigurasi pembanding, komponen yang 
 
 ### 8.4 Baseline dan ablation
 
-Empat pembandingnya adalah prediksi kelas mayoritas dari data latih, Logistic Regression, XGBoost, dan MLP tanpa hubungan graf. Gunakan pendaftaran, cutoff, dan aturan waktu yang sama dengan GNN. Jika tetangga memberi GNN informasi tambahan, catat informasi itu dan siapkan pembanding dengan ringkasan yang setara. Untuk baseline deterministik, laporkan satu hasil tanpa memberi kesan ada variasi pelatihan antarseed.
+Pada cutoff 20%, kami sudah mengevaluasi Logistic Regression, XGBoost, dan MLP tanpa hubungan graf. Prediksi kelas mayoritas dari data latih masih termasuk dalam rancangan eksperimen. Gunakan pendaftaran, cutoff, dan aturan waktu yang sama dengan GNN. Jika tetangga memberi GNN informasi tambahan, catat informasi itu dan siapkan pembanding dengan ringkasan yang setara. Untuk baseline deterministik, laporkan satu hasil tanpa memberi kesan ada variasi pelatihan antarseed.
 
 | Ablation / perbandingan                | Apa yang diubah                                                                                                                                                                                                        |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -743,7 +745,7 @@ Checkpoint dan threshold HeteroConv tiga lapis terpilih yang dipakai pada evalua
 | 123 | 87 | 0,653521 | 0,524535 |
 | 2026 | 115 | 0,656009 | 0,621870 |
 
-Pada data uji, HeteroConv tiga lapis terpilih dan model tabular dinilai pada 8.149 pendaftaran yang sama. AP uji HeteroConv tiga lapis terpilih adalah 0,6590 ± 0,0020 dari tiga seed. Model tabular memperoleh AP 0,6205 dari satu pelatihan.
+Pada 8.149 pendaftaran uji, HeteroConv tiga lapis terpilih memperoleh AP 0,6590 ± 0,0020 dari tiga seed. AP ketiga model tabular tercantum pada tabel hasil uji di bagian Status proyek.
 
 **Caption untuk laporan.** Workflow Training Data EduGuard pada cutoff 20%. Checkpoint dipilih berdasarkan AP validasi. Classification threshold ditentukan dari validasi dan dikunci sebelum evaluasi pada data uji.
 
