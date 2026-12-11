@@ -695,3 +695,56 @@ Perbandingan berikut menjelaskan mengapa notebook EDA lama, proposal awal, dan r
 | HGT disebut opsi lanjutan                                                              | HGT, HeteroConv, hybrid dibandingkan dengan kontrol input atribut; O0–O7 dan cakupan O7 eksplisit                                                                                             |
 | Evaluasi dan penghapusan komponen terbatas                                             | Pilih model dengan AP validasi. Pilih threshold dengan Macro F1, lalu recall jika seri. Rencana penuh mencakup tiga seed dan 99 pelatihan arsitektur awal. Rincian ablation ada di bagian 8.4 |
 | Pembagian periode awal belum menjelaskan kapan label tersedia                          | Periksa tumpang tindih 2013B/2013J, waktu ketersediaan label, pemisahan mahasiswa, dan tanggal prediksi tiap penyelenggaraan sebelum menetapkan split                                         |
+
+## 16. Lampiran
+
+### 16.1 Edge Classification dengan GNN Design Exploration
+
+Diagram ini merangkum pelatihan EduGuard pada cutoff 20%. Graf heterogen memiliki 12 tipe node, 13 relasi maju, dan 13 relasi balik. Targetnya adalah edge `Enrollment` (R1) dari `Student` ke `ModulePresentation`. Label 0 mencakup Pass dan Distinction, sedangkan label 1 mencakup Fail dan Withdrawn.
+
+```mermaid
+flowchart TB
+    G["Graf heterogen pada cutoff 20%"] --> P["Proyeksi fitur tiap tipe node ke 64 dimensi"]
+    P --> A["HGT"]
+    P --> B["HeteroConv"]
+    P --> C["HeteroConv lalu HGT"]
+    A --> H["Embedding Student dan ModulePresentation"]
+    B --> H
+    C --> H
+    H --> D["Gabungkan embedding dan fitur edge Enrollment"]
+    F["Fitur pendaftaran pada R1"] --> D
+    D --> M["Decoder MLP: 64, 32, lalu 2 logit"]
+    M --> S["Softmax: probabilitas kelas risiko"]
+```
+
+Kami membandingkan HGT dan HeteroConv dengan satu sampai empat lapis, serta model gabungan dengan dua sampai empat lapis. Setelah perbandingan awal dengan O0, kami menguji operator O0 sampai O7 pada HeteroConv tiga lapis (B3). Ada 18 konfigurasi unik, masing-masing dilatih dengan seed 42, 123, dan 2026.
+
+**B3-O6 yang terpilih.** Encoder memakai tiga lapis HeteroConv. R1 dan relasi baliknya memakai GATv2Conv pada ketiga lapis. R5 dan arah baliknya memakai GATv2Conv pada lapis pertama lalu TransformerConv pada dua lapis berikutnya. R6 dan arah baliknya memakai TransformerConv, sementara relasi lain memakai SAGEConv. HeteroConv mengambil rata-rata keluaran operator yang menuju tipe node yang sama. Pada eksperimen ini, fitur edge R1 masuk ke decoder.
+
+**Caption untuk laporan.** Arsitektur pelatihan EduGuard untuk klasifikasi edge Enrollment pada cutoff 20%. Encoder menyusun embedding Student dan ModulePresentation, lalu decoder menggabungkannya dengan fitur pendaftaran untuk menghasilkan probabilitas risiko.
+
+### 16.2 Workflow Training Data EduGuard
+
+![Alur pelatihan dan pemilihan model EduGuard](outputs/figures/workflow_training_eduguard.png)
+
+Setiap konfigurasi dilatih dengan seed 42, 123, dan 2026 pada pembagian data yang sama (latih 2013B dan validasi 2013J). Kami menggunakan rata-rata AP untuk membandingkan konfigurasi dan simpangan baku sampel untuk merangkum variasi antar-seed.
+
+1. **Arsitektur dan kedalaman.** Tahap pertama membandingkan A1 sampai A4 (HGT), B1 sampai B4 (HeteroConv O0), dan C2 sampai C4 (HeteroConv O0 dilanjutkan HGT). HeteroConv tiga lapis dengan susunan operator acuan memperoleh rata-rata AP validasi tertinggi dari 11 konfigurasi.
+2. **Eksperimen operator per relasi.** Pada HeteroConv tiga lapis, kami membandingkan SAGEConv (GraphSAGE), TransformerConv, dan GATv2Conv sebagai operator pesan. Dua varian memakai operator yang sama di semua relasi. Varian lainnya mengubah operator pada Enrollment, akses materi, pengumpulan asesmen, atau relasi struktur dan profil. Kami memakai kembali konfigurasi acuan dan melatih tujuh varian baru sebanyak 21 kali. Rincian tiap varian ada di [tabel operator README](README.md#rancangan-eksperimen).
+3. **Pemilihan model dan evaluasi.** AP validasi menentukan checkpoint terbaik pada tiap seed dan rata-ratanya menentukan peringkat konfigurasi. HeteroConv tiga lapis dengan GATv2Conv pada Enrollment (R1) dan edge baliknya terpilih dengan AP validasi 0,6550 ± 0,0013. Pada model ini, akses materi memakai GATv2Conv di lapis pertama dan TransformerConv di dua lapis berikutnya. Pengumpulan asesmen memakai TransformerConv, sedangkan relasi lain memakai SAGEConv. Checkpoint dan threshold tiap seed dikunci sebelum evaluasi pada data uji 2014J.
+
+Pada tiap epoch, satu batch memuat seluruh graf latih. Optimizer Adam memakai laju belajar 0,001 dan weight decay 0,0001. Loss yang digunakan adalah cross-entropy dengan bobot kelas dari data latih. Pelatihan berjalan maksimal 200 epoch dan berhenti jika AP validasi tidak membaik selama 20 epoch. Jika beberapa threshold menghasilkan Macro-F1 yang sama, kami memilih yang memiliki recall kelas risiko lebih tinggi, lalu threshold lebih tinggi jika masih seri.
+
+Checkpoint dan threshold HeteroConv tiga lapis terpilih yang dipakai pada evaluasi uji:
+
+| Seed | Epoch terbaik | AP validasi | Threshold |
+| ---: | ---: | ---: | ---: |
+| 42 | 88 | 0,655350 | 0,449528 |
+| 123 | 87 | 0,653521 | 0,524535 |
+| 2026 | 115 | 0,656009 | 0,621870 |
+
+Pada data uji, HeteroConv tiga lapis terpilih dan model tabular dinilai pada 8.149 pendaftaran yang sama. AP uji HeteroConv tiga lapis terpilih adalah 0,6590 ± 0,0020 dari tiga seed. Model tabular memperoleh AP 0,6205 dari satu pelatihan.
+
+**Caption untuk laporan.** Workflow Training Data EduGuard pada cutoff 20%. Checkpoint dipilih berdasarkan AP validasi. Classification threshold ditentukan dari validasi dan dikunci sebelum evaluasi pada data uji.
+
+[Notebook 04: prosedur pelatihan](notebooks/04_HGT_1L.ipynb) · [Notebook 20: arsitektur B3-O6](notebooks/20_HeteroConv-O6_3L.ipynb) · [Notebook 22: rekap validasi](notebooks/22_Rekap_Operator_B3.ipynb) · [Notebook 23: evaluasi uji](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb)
