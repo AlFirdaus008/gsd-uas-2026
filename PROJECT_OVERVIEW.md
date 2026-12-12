@@ -2,7 +2,7 @@
 
 Proyek UAS Graf Sains Data, S1 Sains Data, Universitas Negeri Surabaya.
 
-EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftaran mata kuliah yang masih aktif. Dokumen ini mencatat rancangan graf, pembagian data, dan cara menilai model. Evaluasi cutoff 20% sudah menghasilkan perbandingan B3 (HeteroConv tiga lapis)–O6 (GATv2Conv di semua lapis pada Enrollment dan edge baliknya) dengan Logistic Regression.
+EduGuard memperkirakan risiko gagal atau mengundurkan diri per pendaftaran aktif. Kami membandingkan model graf dengan Logistic Regression, XGBoost, dan MLP pada cutoff 10%, 20%, dan 30%. Dokumen ini mencatat rancangan graf, pembagian data, dan hasil evaluasi.
 
 ## Status proyek
 
@@ -10,15 +10,15 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Proposal                                | Seluruh butir proposal selesai menurut konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                                                                         |
 | EDA, preprocessing, dan konstruksi graf | Notebook 01–02 menghasilkan snapshot 10%, 20%, dan 30%. ENA pada notebook 02 membahas topologi, sparsity, sentralitas, komunitas, dan perbedaan label pada pendaftaran yang berbagi materi di cutoff 20%.                                 |
-| Arsitektur dan kedalaman                | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3 (HeteroConv tiga lapis)–O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain) memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6382).                                                                                                      |
-| Operator per relasi                     | Notebook 15–22 membandingkan O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) pada B3 (HeteroConv tiga lapis). Bersama tahap arsitektur, rekap memuat 18 konfigurasi GNN dan 54 pelatihan. B3 (HeteroConv tiga lapis)–O6 (GATv2Conv di semua lapis pada Enrollment dan edge baliknya) terpilih dengan rata-rata AP validasi 0,6550 dari seed 42, 123, dan 2026. Selisihnya 0,0168 terhadap B3 (HeteroConv tiga lapis)–O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain). |
-| Evaluasi cutoff 20% | Notebook 03 membandingkan Logistic Regression, XGBoost, dan MLP. Notebook 23 mengevaluasi B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) bersama Logistic Regression. Rekap empat model dibuat di Notebook 03 setelah hasil Notebook 23 tersedia. Set uji berisi 8.149 pendaftaran dengan prevalensi risiko 37,32%. |
+| Arsitektur dan kedalaman                | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3 (HeteroConv 3 Layer)–O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain) memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6382).                                                                                                      |
+| Operator per relasi                     | Notebook 15–22 membandingkan O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) pada B3 (HeteroConv 3 Layer). Bersama tahap arsitektur, rekap memuat 18 konfigurasi GNN dan 54 pelatihan. B3 (HeteroConv 3 Layer)–O6 (GATv2Conv di semua lapis pada Enrollment dan edge baliknya) terpilih dengan rata-rata AP validasi 0,6550 dari seed 42, 123, dan 2026. Selisihnya 0,0168 terhadap B3 (HeteroConv 3 Layer)–O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain). |
+| Evaluasi cutoff 20% | Notebook 03 membandingkan Logistic Regression, XGBoost, dan MLP. Notebook 23 mengevaluasi B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) bersama Logistic Regression. Rekap empat model dibuat di Notebook 03 setelah hasil Notebook 23 tersedia. Set uji berisi 8.149 pendaftaran dengan prevalensi risiko 37,32%. |
 | Evaluasi cutoff 10% dan 30% | Notebook 24 dan 25 mengevaluasi empat model. Notebook 26 merekap enam metrik dari ketiga cutoff. |
 | Ablation cutoff 20% | Empat varian selesai diuji. Varian tanpa R6 memperoleh AP tertinggi (0,6685). |
-| Perbandingan deteksi risiko | Notebook 28 membandingkan perubahan prediksi B3-O6 lengkap (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) dan tanpa R6 pada 8.149 pendaftaran uji. |
+| Perbandingan deteksi risiko | Notebook 28 membandingkan perubahan prediksi B3-O6 lengkap (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) dan tanpa R6 pada 8.149 pendaftaran uji. |
 | Pekerjaan berikutnya | Susun laporan akhir. |
 
-| Metrik uji | B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) | Logistic Regression | XGBoost | MLP Tabular |
+| Metrik uji | B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) | Logistic Regression | XGBoost | MLP Tabular |
 | --- | ---: | ---: | ---: | ---: |
 | Average Precision (AP) | 0,6590 ± 0,0020 | 0,6205 | 0,6046 ± 0,0027 | 0,6226 ± 0,0024 |
 | ROC AUC | 0,7470 | 0,7154 | 0,6960 | 0,7169 |
@@ -27,29 +27,29 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 | Precision kelas risiko | 0,5908 | 0,5412 | 0,5697 | 0,5539 |
 | Recall kelas risiko | 0,6290 | 0,6156 | 0,4963 | 0,5982 |
 
-![Grafik batang enam metrik uji untuk empat model pada cutoff 20%](outputs/figures/metrik_uji_cutoff_20.svg)
+[Kode Matplotlib untuk grafik batang metrik uji](notebooks/26_Perbandingan_Cutoff.ipynb#2-membandingkan-enam-metrik)
 
-Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya), XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv)
+Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya), XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv)
 
 AP dan ROC AUC dihitung dari skor risiko. Accuracy, Macro F1, precision, dan recall dihitung dari kelas prediksi setelah threshold dari data validasi diterapkan. [Rekap validasi GNN](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
 
 ### Hasil antar-cutoff
 
-| Cutoff | Pendaftaran uji | AP B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) | Baseline tabular terbaik | AP baseline | Selisih AP (poin persentase) |
+| Cutoff | Pendaftaran uji | AP B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) | Baseline tabular terbaik | AP baseline | Selisih AP (poin persentase) |
 | --- | ---: | ---: | --- | ---: | ---: |
 | 10% | 8.403 | 0,5828 ± 0,0025 | Logistic Regression | 0,5848 | -0,19 |
 | 20% | 8.149 | 0,6590 ± 0,0020 | MLP Tabular | 0,6226 | +3,64 |
 | 30% | 7.853 | 0,6902 ± 0,0029 | Logistic Regression | 0,6515 | +3,87 |
 
-Logistic Regression memperoleh AP tertinggi pada cutoff 10%. B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) memperoleh AP tertinggi pada cutoff 20% dan 30%. Setiap cutoff mencakup pendaftaran yang masih aktif pada hari prediksi, sehingga jumlah pendaftaran uji berbeda. [Notebook 26](notebooks/26_Perbandingan_Cutoff.ipynb) dan [Rekap enam metrik](outputs/experiments/perbandingan_cutoff/ringkasan_metrik.csv)
+Logistic Regression memperoleh AP tertinggi pada cutoff 10%. B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) memperoleh AP tertinggi pada cutoff 20% dan 30%. Setiap cutoff mencakup pendaftaran yang masih aktif pada hari prediksi, sehingga jumlah pendaftaran uji berbeda. [Notebook 26](notebooks/26_Perbandingan_Cutoff.ipynb) dan [Rekap enam metrik](outputs/experiments/perbandingan_cutoff/ringkasan_metrik.csv)
 
 ### Ablation pada cutoff 20%
 
-B3-O6 lengkap (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) dan tiga varian penghapusan edge diuji pada cutoff 20%. Penghapusan mencakup arah balik, dengan fitur dan label Enrollment (R1) tetap tersedia.
+B3-O6 lengkap (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) dan tiga varian penghapusan edge diuji pada cutoff 20%. Penghapusan mencakup arah balik, dengan fitur dan label Enrollment (R1) tetap tersedia.
 
 | Varian | AP uji (rata-rata ± SD) | Selisih AP (poin persentase) |
 | --- | ---: | ---: |
-| B3-O6 lengkap (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) | 0,6593 ± 0,0016 | 0,00 |
+| B3-O6 lengkap (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) | 0,6593 ± 0,0016 | 0,00 |
 | Tanpa R5 | 0,6493 ± 0,0137 | −0,99 |
 | Tanpa R6 | 0,6685 ± 0,0039 | +0,93 |
 | Tanpa R5 dan R6 | 0,6560 ± 0,0199 | −0,33 |
@@ -79,7 +79,7 @@ Kelas risiko mencakup `Fail` dan `Withdrawn`. OULAD mencatat hasil pendaftaran p
 | Cutoff utama           | `t = floor(p × module_presentation_length)`, `p ∈ {0.10, 0.20, 0.30}`                                                                                                           |
 | Cutoff pada EDA lama   | Hari 28/56/84 hanya untuk EDA lama                                                                                                                                              |
 | Arsitektur             | A memakai Heterogeneous Graph Transformer (HGT). B memakai HeteroConv dengan operator per relasi. C memakai HeteroConv di lapisan pertama lalu HGT                              |
-| Kedalaman dan operator | 1–4 lapisan menghasilkan 11 susunan arsitektur unik. O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) mengatur operator pada blok HeteroConv                                                                               |
+| Kedalaman dan operator | 1–4 lapisan menghasilkan 11 susunan arsitektur unik. O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) mengatur operator pada blok HeteroConv                                                                               |
 | Ketersediaan nilai     | Analisis utama memakai aturan _strict temporal_. Pengujian _score-aware_ memakai asumsi waktu rilis yang ditetapkan sebelum eksperimen                                          |
 | Data                   | OULAD untuk pengembangan, pelatihan, dan evaluasi prototipe UAS                                                                                                                 |
 | Pemilihan model        | Pilih model menurut Average Precision (AP) pada data validasi. Buka data uji setelah model dan threshold keputusan ditetapkan                                                   |
@@ -87,7 +87,7 @@ Kelas risiko mencakup `Fail` dan `Withdrawn`. OULAD mencatat hasil pendaftaran p
 
 ### 1.2 Pertanyaan dan tujuan penelitian
 
-Kolom pertanyaan penelitian pada template memuat satu pertanyaan payung.
+Pertanyaan utama penelitian ini adalah sebagai berikut.
 
 > Seberapa baik GNN heterogen mendeteksi risiko gagal atau mengundurkan diri dari mata kuliah dibandingkan model tabular ketika keduanya menggunakan data yang tersedia pada awal perkuliahan?
 
@@ -96,8 +96,8 @@ Tim menjawab pertanyaan tersebut melalui empat subpertanyaan berikut.
 | ID  | Subpertanyaan                                                                  | Bukti yang direncanakan                                                                                               |
 | --- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | RQ1 | Seberapa baik GNN mendeteksi kelas risiko dibandingkan model tabular?          | Bandingkan AP GNN dengan kelas mayoritas, Logistic Regression, XGBoost, dan MLP pada pendaftaran dan cutoff yang sama |
-| RQ2 | Bagaimana pilihan operator per relasi memengaruhi prediksi?                    | Bandingkan O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) dan kendalikan atribut busur yang dapat dibaca setiap operator                                       |
-| RQ3 | Bagaimana jumlah dan susunan lapisan memengaruhi prediksi?                     | Bandingkan A1 (HGT satu lapis)–A4 (HGT empat lapis), B1 (HeteroConv satu lapis)–B4 (HeteroConv empat lapis), dan C2 (HeteroConv satu lapis diikuti HGT satu lapis)–C4 (HeteroConv satu lapis diikuti HGT tiga lapis)                                                                                    |
+| RQ2 | Bagaimana pilihan operator per relasi memengaruhi prediksi?                    | Bandingkan O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) dan kendalikan atribut busur yang dapat dibaca setiap operator                                       |
+| RQ3 | Bagaimana jumlah dan susunan lapisan memengaruhi prediksi?                     | Bandingkan A1 (HGT 1 Layer)–A4 (HGT 4 Layer), B1 (HeteroConv 1 Layer)–B4 (HeteroConv 4 Layer), dan C2 (HeteroConv 1 Layer + HGT 1 Layer)–C4 (HeteroConv 1 Layer + HGT 3 Layer)                                                                                    |
 | RQ4 | Apakah tugas tambahan memprediksi skor asesmen memperbaiki klasifikasi risiko? | Bandingkan klasifikasi saja dengan model dua tugas pada masukan dan sampel klasifikasi yang sama                      |
 
 Untuk setiap perbandingan, tim mencatat hipotesis, perubahan konfigurasi, hasil validasi, dan kesalahan prediksi. Jika model tabular mengungguli GNN, hasil itu tetap menjawab RQ1.
@@ -108,7 +108,7 @@ Untuk setiap perbandingan, tim mencatat hipotesis, perubahan konfigurasi, hasil 
 | ----------------- | --------------------------------------------------------------------------------------------------------- |
 | Data olahan OULAD | Kunci enrollment, eligibility, cutoff persen dan hari aktual, fitur, mask, label terpisah, manifest split |
 | Graf              | Kamus 12 tipe simpul dan 13 relasi beserta arah balik, diagram, serta jumlah aktual per split dan cutoff  |
-| Eksperimen        | Baseline dan kandidat GNN, konfigurasi A/B/C dan O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil), seed, checkpoint, log dan biaya komputasi         |
+| Eksperimen        | Baseline dan kandidat GNN, konfigurasi A/B/C dan O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil), seed, checkpoint, log dan biaya komputasi         |
 | Prediksi          | Kunci enrollment, waktu as-of, cutoff, model, seed, skor risiko, threshold, prediksi dan label evaluasi   |
 | Evaluasi          | AP, metrik pendukung, confusion matrix, ukuran sampel, ablation, audit leakage, keterbatasan temporal     |
 | Dokumen UAS       | Proposal, kemajuan, laporan akhir, presentasi, README, formulir penggunaan AI                             |
@@ -125,7 +125,7 @@ Seluruh hasil UAS akan dilaporkan sebagai hasil pada OULAD. SIKAT dan VINESA men
 
 ## 3. Ketentuan UAS
 
-Ketentuan dan jadwal di README ini mengikuti naskah UAS Graf Sains Data dan template proposal mata kuliah. Tim memilih Edge Classification pada busur pendaftaran yang sudah diketahui. R09 masih perlu dikonfirmasi kepada Pak Ibnu karena template menyebut Node Prediction, Node Regression, dan Link Prediction.
+Ketentuan dan jadwal di bagian ini mengikuti naskah UAS Graf Sains Data dan template proposal mata kuliah. Tim memilih Edge Classification pada busur pendaftaran yang sudah diketahui. R09 masih perlu dikonfirmasi kepada Pak Ibnu karena template menyebut Node Prediction, Node Regression, dan Link Prediction.
 
 ### 3.1 Ketentuan umum, tahapan, dan dataset
 
@@ -201,7 +201,7 @@ Gunakan kolom bukti saat menilai kemajuan. Misalnya, E01 selesai setelah tim dap
 | E04 | Fitur temporal            | Untuk setiap cutoff 10/20/30%, manifest mencatat hari aktual, fitur aktif, dan mask. Parameter transformasi hanya dipelajari dari data latih                                                                      | Orang 3                        |
 | E05 | Graf                      | Kamus mencakup 12 tipe simpul, 13 relasi maju, dan 13 balik. Jumlah aktual per tipe tercatat untuk setiap split, penyelenggaraan, dan cutoff                                                                      | Orang 3                        |
 | E06 | Baseline                  | Majority, Logistic Regression, XGBoost dan MLP menghasilkan prediksi pada sampel uji sebanding                                                                                                                    | Orang 4                        |
-| E07 | Perbandingan GNN          | Konfigurasi, seed, checkpoint, dan log menunjukkan arsitektur A/B/C, kedalaman 1–4, serta operator O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) yang diuji. Laporan menyebut kombinasi yang dilewati beserta alasannya                                   | Orang 4                        |
+| E07 | Perbandingan GNN          | Konfigurasi, seed, checkpoint, dan log menunjukkan arsitektur A/B/C, kedalaman 1–4, serta operator O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) yang diuji. Laporan menyebut kombinasi yang dilewati beserta alasannya                                   | Orang 4                        |
 | E08 | Evaluasi                  | Hasil per cutoff mencakup AP, metrik pendukung, matriks kebingungan, rata-rata dan simpangan baku tiga seed, pengujian atribut, dan ablation. Sertakan hasil regresi jika dijalankan                              | Orang 4                        |
 | E09 | Audit kebocoran           | Hasil pemeriksaan bagian 9 tersedia. Setiap kegagalan disertai perbaikan atau batas kesimpulan yang terdampak                                                                                                     | Orang 3 dan 4                  |
 | E11 | Proposal                  | Seluruh kolom template terisi, termasuk 4–5 jurnal yang memenuhi syarat. Jenis tugas, diagram graf, label, dan keluaran model konsisten dengan Edge Classification pada busur `Enrollment`, dengan konfirmasi R09 | Semua, dikoordinasikan Orang 1 |
@@ -222,7 +222,7 @@ Urutan eksperimen dimulai dari perbandingan awal Logistic Regression dan satu GN
 | E04 | Selesai                 | Snapshot fitur tersedia untuk cutoff 10%, 20%, dan 30%. Parameter transformasi diambil dari data latih.                                                                                           |
 | E05 | Selesai                 | [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) memeriksa 48 graf pada tiga cutoff dan menampilkan contoh satu pendaftaran. ENA memakai data latih dan validasi pada cutoff 20%.       |
 | E06 | Sebagian | Logistic Regression, XGBoost, dan MLP sudah diuji pada cutoff 20% di Notebook 03. Prediksi kelas mayoritas masih tercatat dalam rencana. |
-| E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Evaluasi_Operator_HeteroConv.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) berdasarkan AP validasi.                                                                         |
+| E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Evaluasi_Operator_HeteroConv.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) berdasarkan AP validasi.                                                                         |
 | E08 | Evaluasi tiga cutoff selesai | [Notebook 26](notebooks/26_Perbandingan_Cutoff.ipynb) merekap hasil cutoff 10%, 20%, dan 30%. Ablation cutoff 20% dan perbandingan deteksi risiko selesai di Notebook 27 dan 28. |
 | E09 | Sebagian                | Pemeriksaan mahasiswa antarsplit, cutoff fitur, dan konsistensi label sudah ada. Ketersediaan label pada tanggal prediksi lintas periode masih perlu dibuktikan untuk klaim evaluasi kronologis.  |
 | E11 | Selesai menurut tim     | Checklist proposal dicatat sebagai selesai berdasarkan konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                 |
@@ -406,7 +406,7 @@ Pada skenario ketat, Student, LearningResource, dan Assessment masing-masing mem
 | R12 | LearningResource   | is_of_type           | ResourceType       |
 | R13 | Module             | belongs_to           | FieldOfStudy       |
 
-R1 adalah busur target Enrollment. R6 mencatat pengumpulan oleh Student, dengan mata kuliah dan periode pada kunci pendaftaran. Graf menambahkan 13 relasi balik dengan ID `rev_R1` hingga `rev_R13`. Label risiko disimpan pada R1 maju. Lihat [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) untuk diagram dan [definisi ontologi](notebooks/eduguard_ontology.py) untuk nama yang dipakai di kode.
+Enrollment adalah nama busur target `Student → ModulePresentation` dengan relasi `enrolls_in` (R1). R6 adalah `Student → Assessment` dengan relasi `submits`. Mata kuliah dan periode pengumpulan tercatat pada kunci pendaftaran. Kode graf memakai ID `R1` hingga `R13` untuk arah maju dan `rev_R1` hingga `rev_R13` untuk arah balik. Label risiko disimpan pada R1 maju. [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) dan [definisi ontologi](notebooks/eduguard_ontology.py)
 
 ### 7.3 Kandidat arsitektur dan kedalaman
 
@@ -424,7 +424,7 @@ R1 adalah busur target Enrollment. R6 mencatat pengumpulan oleh Student, dengan 
 | C3  | HeteroConv | HGT        | HGT        | —          |
 | C4  | HeteroConv | HGT        | HGT        | HGT        |
 
-Ada 11 konfigurasi unik: empat HGT (A), empat HeteroConv dengan operator per relasi (B), dan tiga gabungan (C). Pada satu lapisan, C1 (HeteroConv satu lapis diikuti HGT  lapis) identik dengan B1 (HeteroConv satu lapis). Susunan lain, seperti HGT diikuti HeteroConv, hanya diuji jika ada hipotesis yang ingin dijawab. Tim memilih arsitektur dari hasil validasi.
+Ada 11 konfigurasi unik: empat HGT (A), empat HeteroConv dengan operator per relasi (B), dan tiga gabungan (C). Pada satu lapisan, C1 (HeteroConv satu lapis diikuti HGT  lapis) identik dengan B1 (HeteroConv 1 Layer). Susunan lain, seperti HGT diikuti HeteroConv, hanya diuji jika ada hipotesis yang ingin dijawab. Tim memilih arsitektur dari hasil validasi.
 
 ### 7.4 Operator per relasi (O0–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil))
 
@@ -439,7 +439,7 @@ O0 adalah konfigurasi awal untuk blok HeteroConv. Tabel berikut berlaku untuk bu
 
 Pada kandidat B, tabel berlaku di setiap lapisan. Pada C, hanya lapisan pertama yang memakai HeteroConv. Seluruh lapisan A dan lapisan berikutnya pada C memakai HGT.
 
-| ID  | Perubahan terhadap O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain) pada blok HeteroConv dan reverse                                                       | Hipotesis / tujuan                                                                   |
+| ID  | Perubahan terhadap O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain) pada blok HeteroConv dan reverse                                                       | Hipotesis / tujuan                                                                   |
 | --- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | O0  | Gunakan tabel awal di atas                                                                                   | Acuan untuk menguji apakah operator yang dipilih per relasi membantu klasifikasi     |
 | O1  | Semua relasi GraphSAGE                                                                                       | Apakah agregasi sederhana cukup?                                                     |
@@ -450,11 +450,11 @@ Pada kandidat B, tabel berlaku di setiap lapisan. Pada C, hanya lapisan pertama 
 | O6  | R1 dan arah baliknya memakai GATv2 di semua blok HeteroConv                                                  | Menguji pengaruh operator pada hubungan mahasiswa dengan penyelenggaraan mata kuliah |
 | O7  | Usulan awal memakai GATv2 di semua blok HeteroConv untuk sepuluh relasi struktur dan profil, termasuk R8–R10 | Menguji perhatian pada struktur dan profil dengan operator R1/R5/R6 tetap seperti O0 |
 
-Cakupan O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) masih berupa usulan. Jika profil ikut diubah, hasil O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) mengukur perubahan gabungan pada struktur dan profil. Untuk memisahkan pengaruhnya, O7a dapat mengubah tujuh relasi nonprofil saja (R2/R3/R4/R7/R11/R12/R13). Catat pilihan dan hipotesis sebelum eksperimen.
+O7 memakai GATv2Conv pada sepuluh relasi struktur dan profil, termasuk R8 sampai R10. Hasilnya mengukur pengaruh perubahan kelompok itu secara bersamaan. Menguji relasi nonprofil saja akan memerlukan percobaan terpisah.
 
-Jalankan satu kali setiap konfigurasi yang identik pada kondisi dan seed yang sama. Misalnya, O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain) dan O5 (GATv2Conv di semua lapis pada relasi akses materi) menghasilkan susunan yang sama pada B1 (HeteroConv satu lapis) dan pada tiap kandidat C karena R5 hanya melewati satu blok HeteroConv. Kesamaan operator pada satu relasi saja belum membuat dua model identik. Hitung jumlah eksperimen operator setelah keluarga dan kedalaman model dipilih.
+Jalankan satu kali setiap konfigurasi yang identik pada kondisi dan seed yang sama. Misalnya, O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain) dan O5 (GATv2Conv di semua lapis pada relasi akses materi) menghasilkan susunan yang sama pada B1 (HeteroConv 1 Layer) dan pada tiap kandidat C karena R5 hanya melewati satu blok HeteroConv. Kesamaan operator pada satu relasi saja belum membuat dua model identik. Hitung jumlah eksperimen operator setelah keluarga dan kedalaman model dipilih.
 
-GraphSAGE menguji apakah rata-rata pesan tetangga sudah cukup. Pada GATv2, atribut busur dapat memengaruhi bobot perhatian. Bila sebuah simpul hanya memiliki satu tetangga untuk suatu relasi, bobot softmax menjadi satu dan perubahan atribut pada jalur perhatian saja tidak mengubah pesan. Pada TransformerConv, atribut juga dapat masuk ke _key_ dan _value_, sehingga dapat mengubah isi pesan. Perbedaan inilah yang diuji lewat O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil).
+GraphSAGE menguji apakah rata-rata pesan tetangga sudah cukup. Pada GATv2, atribut busur dapat memengaruhi bobot perhatian. Bila sebuah simpul hanya memiliki satu tetangga untuk suatu relasi, bobot softmax menjadi satu dan perubahan atribut pada jalur perhatian saja tidak mengubah pesan. Pada TransformerConv, atribut juga dapat masuk ke _key_ dan _value_, sehingga dapat mengubah isi pesan. Perbedaan inilah yang diuji lewat O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil).
 
 ### 7.5 Proyeksi, MESSAGE, agregasi, dan update
 
@@ -547,12 +547,12 @@ Saat inferensi, model boleh memakai hubungan antaranggota kelompok uji yang suda
 | ----- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | Audit sumber, kunci, pendaftaran aktif, waktu rilis nilai, metadata, dan label | Simpan protokol, manifest, serta keputusan yang masih terbuka sebelum pelatihan                                                                    |
 | 1     | Majority, Logistic Regression, XGBoost, MLP                                    | Sampel, fitur tersedia, split, cutoff, tuning budget sebanding                                                                                     |
-| 2     | A1 (HGT satu lapis)–A4 (HGT empat lapis), B1 (HeteroConv satu lapis)–B4 (HeteroConv empat lapis), C2 (HeteroConv satu lapis diikuti HGT satu lapis)–C4 (HeteroConv satu lapis diikuti HGT tiga lapis)                                                            | Gunakan O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain) pada B/C, dimensi 64, dan decoder yang sama. Untuk perbandingan arsitektur, gunakan kondisi encoder tanpa atribut busur pada bagian 7.6 |
-| 3     | Uji O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) pada keluarga dan kedalaman terpilih berdasarkan validasi            | Ubah hanya komponen yang diuji. Jalankan satu kali tiap susunan yang identik per kondisi dan seed                                                  |
+| 2     | A1 (HGT 1 Layer)–A4 (HGT 4 Layer), B1 (HeteroConv 1 Layer)–B4 (HeteroConv 4 Layer), C2 (HeteroConv 1 Layer + HGT 1 Layer)–C4 (HeteroConv 1 Layer + HGT 3 Layer)                                                            | Gunakan O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain) pada B/C, dimensi 64, dan decoder yang sama. Untuk perbandingan arsitektur, gunakan kondisi encoder tanpa atribut busur pada bagian 7.6 |
+| 3     | Uji O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) pada keluarga dan kedalaman terpilih berdasarkan validasi            | Ubah hanya komponen yang diuji. Jalankan satu kali tiap susunan yang identik per kondisi dan seed                                                  |
 | 4     | Ablation dan sensitivitas                                                      | Profil, reverse, R5/R6, atribut, uniform, nilai/jadwal, jika layak multitask                                                                       |
 | 5     | Tetapkan model dan threshold dari validasi, lalu evaluasi pada data uji        | Laporkan hasil uji dengan pilihan yang sudah dikunci                                                                                               |
 
-Tahap 2 memerlukan 11 arsitektur × 3 cutoff × 3 seed = **99 pelatihan awal** jika semua kombinasi dijalankan. Perhitungan ini belum mencakup baseline, O1 (SAGEConv di semua relasi)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil), kondisi atribut tambahan, tuning, ablation, sensitivitas, atau regresi. Jika anggaran terbatas, tim dapat menyaring kandidat pada cutoff 20% dengan data validasi, lalu menguji kandidat terpilih pada 10/20/30%. Catat anggaran dan kombinasi yang benar-benar dijalankan.
+Tim menguji 11 konfigurasi arsitektur pada cutoff 20% dengan tiga seed, lalu menguji pilihan operator pada HeteroConv tiga lapis. Sebanyak 18 konfigurasi GNN unik menghasilkan 54 pelatihan. Evaluasi cutoff 10% dan 30% memakai konfigurasi GNN yang terpilih.
 
 Untuk setiap pelatihan, simpan hipotesis, konfigurasi pembanding, komponen yang diubah dan dipertahankan, hash split, skema fitur, waktu prediksi, seed, lingkungan, perangkat keras, jumlah parameter, waktu proses, checkpoint, hasil, dan keputusan. Catat juga percobaan yang gagal. Pasangkan seed, populasi, dan cutoff antarvarian. Tiga seed mengukur variasi pelatihan pada data yang sama. Jika memakai bootstrap untuk interval, ambil sampel ulang per mahasiswa dan jelaskan ketergantungan pada periode atau modul.
 
@@ -571,7 +571,7 @@ Pada cutoff 20%, kami sudah mengevaluasi Logistic Regression, XGBoost, dan MLP t
 | R5+R6                                  | Hilangkan keduanya sebagai varian tambahan                                                                                                                                                                             |
 | Jalur interaksi vs informasi interaksi | Pertahankan ringkasan pada busur pendaftaran saat menghapus R5/R6 untuk menguji jalur graf saja. Untuk menguji model tanpa informasi interaksi tersebut, hapus juga ringkasan dan fitur turunannya pada busur tersebut |
 | Atribut interaksi                      | Uji penghapusan atribut busur R5/R6 dan ringkasan interaksi pada busur `Enrollment`, masing-masing lalu bersama-sama. Periksa mask dan fitur turunan                                                                   |
-| Uniform operator                       | O1/O2 vs O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain), pada kontrol input dan kapasitas yang dilaporkan                                                                                                                                                          |
+| Uniform operator                       | O1/O2 vs O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain), pada kontrol input dan kapasitas yang dilaporkan                                                                                                                                                          |
 | Nilai / metadata jadwal                | Strict vs score-aware, serta jadwal dihilangkan jika perlu                                                                                                                                                             |
 | Single-task / multitask                | Populasi klasifikasi/input sama; tambahan loss regresi saja dengan query bebas future-submit                                                                                                                           |
 
@@ -645,7 +645,7 @@ Gunakan repo resmi yang tercantum di awal README pada revisi proposal dan pengum
 | Orang 1          | Informasi Umum Proyek: identitas/URL GitHub, Judul, Permasalahan Graf, Revisi?, Pertanyaan penelitian, Deskripsi Rumusan masalah, Tujuan, Referensi | Menulis narasi SIKAT/VINESA, pertanyaan dan tujuan; memilih 4–5 jurnal sesuai ketentuan; memeriksa riwayat kompetisi; menyatukan proposal dan memeriksa isian administratif                    |
 | Orang 2          | Informasi Detil Dataset Tabular/Graf: sumber, fitur awal, dan aspek khusus OULAD                                                                    | Menyiapkan catatan sumber tujuh tabel, kamus data, dan hasil EDA. Menyerahkan kunci penggabungan serta temuan kualitas data kepada Orang 3                                                     |
 | Orang 3          | Ontologi/Topologi: Jenis simpul/busur, Fitur simpul, Jumlah Fitur, Ilustrasi; Desain dan Alasan pra-proses                                          | Menghasilkan snapshot, fitur, graf, diagram ontologi dan dimensi aktual; menyerahkan tensor serta manifest split/cutoff ke Orang 4                                                             |
-| Orang 4          | Rencana Metode: Desain/Alasan MESSAGE, Lapisan/Alasan GNN, Desain/Alasan post-proses, Ilustrasi arsitektur; Langkah Pengerjaan                      | Menghasilkan eksplorasi A/B/C 1–4 layer, O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil), kepala klasifikasi busur, baseline, pelatihan, kontrol atribut, metrik/ablation dan narasi inductive; memeriksa protokol waktu bersama Orang 3 |
+| Orang 4          | Rencana Metode: Desain/Alasan MESSAGE, Lapisan/Alasan GNN, Desain/Alasan post-proses, Ilustrasi arsitektur; Langkah Pengerjaan                      | Menghasilkan eksplorasi A/B/C 1–4 layer, O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil), kepala klasifikasi busur, baseline, pelatihan, kontrol atribut, metrik/ablation dan narasi inductive; memeriksa protokol waktu bersama Orang 3 |
 
 Orang 2 dan 3 menyepakati kunci penggabungan serta data yang tersedia pada tiap cutoff. Orang 3 menyerahkan kamus 12 tipe simpul dan 26 tipe busur, manifest fitur dan mask untuk busur pendaftaran dan busur R5/R6, konteks profil, serta ukuran tensor. Orang 4 mencocokkannya dengan masukan operator dan menyimpan konfigurasi serta log pembanding.
 
@@ -717,13 +717,13 @@ Perbandingan berikut menjelaskan mengapa notebook EDA lama, proposal awal, dan r
 | Temuan lama                                                                            | Perbaikan                                                                                                                                                                                     |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rancangan sebelumnya memakai simpul Pendaftaran untuk Node Prediction                  | Pilihan terbaru adalah Edge Classification pada busur Enrollment. Fitur dan label mengikuti kunci pendaftaran                                                                                 |
-| README awal menetapkan dua lapisan GraphSAGE. Proposal awal menetapkan dua lapisan HGT | Bandingkan A/B/C pada kedalaman 1–4. C1 (HeteroConv satu lapis diikuti HGT  lapis) sama dengan B1 (HeteroConv satu lapis) sehingga ada 11 konfigurasi unik                                                                                                       |
+| README awal menetapkan dua lapisan GraphSAGE. Proposal awal menetapkan dua lapisan HGT | Bandingkan A/B/C pada kedalaman 1–4. C1 (HeteroConv satu lapis diikuti HGT  lapis) sama dengan B1 (HeteroConv 1 Layer) sehingga ada 11 konfigurasi unik                                                                                                       |
 | README awal memakai hari 28/56/84. Proposal sudah memakai persentase durasi            | Gunakan 10/20/30% untuk eksperimen utama. Simpan hasil hari tetap sebagai EDA lama                                                                                                            |
 | Rancangan awal memakai 12 komponen pendaftaran                                         | Usulan baru memuat 19 komponen dasar sebelum tambahan dan mask. R5 memiliki lima atribut dasar dan R6 memiliki empat                                                                          |
 | Waktu ketersediaan skor belum dirinci                                                  | Analisis utama menutup skor dengan waktu rilis tak diketahui. Sensitivitas memakai asumsi rilis eksplisit. Simpan skor mentah, urutan, rata-rata tertimbang teramati, dan cakupan bobot       |
 | Profil kategori bersifat opsional                                                      | Skema inti mencakup tipe profil, jenis asesmen dan sumber belajar, serta bidang keilmuan. Profil mengikuti pendaftaran dan hari prediksi                                                      |
-| HGT disebut opsi lanjutan                                                              | HGT, HeteroConv, hybrid dibandingkan dengan kontrol input atribut; O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) dan cakupan O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) eksplisit                                                                                             |
-| Evaluasi dan penghapusan komponen terbatas                                             | Pilih model dengan AP validasi. Pilih threshold dengan Macro F1, lalu recall jika seri. Rencana penuh mencakup tiga seed dan 99 pelatihan arsitektur awal. Rincian ablation ada di bagian 8.4 |
+| HGT disebut opsi lanjutan                                                              | HGT, HeteroConv, hybrid dibandingkan dengan kontrol input atribut; O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain)–O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) dan cakupan O7 (GATv2Conv di semua lapis pada sepuluh relasi struktur dan profil) eksplisit                                                                                             |
+| Evaluasi dan penghapusan komponen terbatas                                             | Model dipilih dengan AP validasi. Threshold dipilih dengan Macro F1, lalu recall jika seri. Ablation R5 dan R6 dilakukan pada cutoff 20% (bagian 8.4). |
 | Pembagian periode awal belum menjelaskan kapan label tersedia                          | Periksa tumpang tindih 2013B/2013J, waktu ketersediaan label, pemisahan mahasiswa, dan tanggal prediksi tiap penyelenggaraan sebelum menetapkan split                                         |
 
 ## 16. Lampiran
@@ -747,15 +747,15 @@ flowchart TB
     M --> S["Softmax: probabilitas kelas risiko"]
 ```
 
-Kami membandingkan HGT dan HeteroConv dengan satu sampai empat lapis, serta model gabungan dengan dua sampai empat lapis. Setelah perbandingan awal dengan O0 (TransformerConv pada R1 dan R6, kombinasi GATv2Conv dan TransformerConv pada R5, serta SAGEConv pada relasi lain), kami menguji operator O0 sampai O7 pada HeteroConv tiga lapis (B3 (HeteroConv tiga lapis)). Ada 18 konfigurasi unik, masing-masing dilatih dengan seed 42, 123, dan 2026.
+Kami membandingkan HGT dan HeteroConv dengan satu sampai empat lapis, serta model gabungan dengan dua sampai empat lapis. Setelah perbandingan awal dengan O0 (TransformerConv pada R1 dan R6, GATv2Conv dan TransformerConv pada R5, SAGEConv pada relasi lain), kami menguji operator O0 sampai O7 pada HeteroConv tiga lapis (B3 (HeteroConv 3 Layer)). Ada 18 konfigurasi unik, masing-masing dilatih dengan seed 42, 123, dan 2026.
 
-**B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya) yang terpilih.** Encoder memakai tiga lapis HeteroConv. R1 dan relasi baliknya memakai GATv2Conv pada ketiga lapis. R5 dan arah baliknya memakai GATv2Conv pada lapis pertama lalu TransformerConv pada dua lapis berikutnya. R6 dan arah baliknya memakai TransformerConv, sementara relasi lain memakai SAGEConv. HeteroConv mengambil rata-rata keluaran operator yang menuju tipe node yang sama. Pada eksperimen ini, fitur edge R1 masuk ke decoder.
+**B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) yang terpilih.** Encoder memakai tiga lapis HeteroConv. R1 dan relasi baliknya memakai GATv2Conv pada ketiga lapis. R5 dan arah baliknya memakai GATv2Conv pada lapis pertama lalu TransformerConv pada dua lapis berikutnya. R6 dan arah baliknya memakai TransformerConv, sementara relasi lain memakai SAGEConv. HeteroConv mengambil rata-rata keluaran operator yang menuju tipe node yang sama. Pada eksperimen ini, fitur edge R1 masuk ke decoder.
 
 **Caption untuk laporan.** Arsitektur pelatihan EduGuard untuk klasifikasi edge Enrollment pada cutoff 20%. Encoder menyusun embedding Student dan ModulePresentation, lalu decoder menggabungkannya dengan fitur pendaftaran untuk menghasilkan probabilitas risiko.
 
 ### 16.2 Workflow Training Data EduGuard
 
-![Alur pelatihan dan pemilihan model EduGuard](outputs/figures/workflow_training_eduguard.png)
+[Kode Matplotlib untuk diagram alur training](notebooks/26_Perbandingan_Cutoff.ipynb#5-alur-pelatihan-dan-evaluasi)
 
 Setiap konfigurasi dilatih dengan seed 42, 123, dan 2026 pada pembagian data yang sama (latih 2013B dan validasi 2013J). Kami menggunakan rata-rata AP untuk membandingkan konfigurasi dan simpangan baku sampel untuk merangkum variasi antar-seed.
 
@@ -777,4 +777,4 @@ Pada 8.149 pendaftaran uji, HeteroConv tiga lapis terpilih memperoleh AP 0,6590 
 
 **Caption untuk laporan.** Workflow Training Data EduGuard pada cutoff 20%. Checkpoint dipilih berdasarkan AP validasi. Classification threshold ditentukan dari validasi dan dikunci sebelum evaluasi pada data uji.
 
-[Notebook 04: prosedur pelatihan](notebooks/04_HGT_1L.ipynb), [Notebook 20: arsitektur B3-O6 (HeteroConv tiga lapis dengan GATv2Conv pada Enrollment dan edge baliknya)](notebooks/20_HeteroConv-O6_3L.ipynb), [Notebook 22: rekap validasi](notebooks/22_Evaluasi_Operator_HeteroConv.ipynb) dan [Notebook 23: evaluasi uji](notebooks/23_Evaluasi_Cutoff20.ipynb)
+[Notebook 04: prosedur pelatihan](notebooks/04_HGT_1L.ipynb), [Notebook 20: arsitektur B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya)](notebooks/20_HeteroConv-O6_3L.ipynb), [Notebook 22: rekap validasi](notebooks/22_Evaluasi_Operator_HeteroConv.ipynb) dan [Notebook 23: evaluasi uji](notebooks/23_Evaluasi_Cutoff20.ipynb)
