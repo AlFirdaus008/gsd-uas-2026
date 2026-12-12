@@ -50,42 +50,61 @@ B3–O0 meraih AP validasi rata-rata **0,6382** pada perbandingan awal arsitektu
 
 ![Grafik batang enam metrik uji untuk empat model pada cutoff 20%](outputs/figures/metrik_uji_cutoff_20.svg)
 
+## Perbandingan Cutoff
+
+| Cutoff | Pendaftaran uji |        AP B3-O6 | Baseline tabular terbaik | AP baseline | Selisih AP (poin persentase) |
+| ------ | --------------: | --------------: | ------------------------ | ----------: | ---------------------------: |
+| 10%    |           8.403 | 0,5828 ± 0,0025 | Logistic Regression      |      0,5848 |                        -0,19 |
+| 20%    |           8.149 | 0,6590 ± 0,0020 | MLP Tabular              |      0,6226 |                        +3,64 |
+| 30%    |           7.853 | 0,6902 ± 0,0029 | Logistic Regression      |      0,6515 |                        +3,87 |
+
+![Grafik AP empat model pada cutoff 10%, 20%, dan 30%](outputs/experiments/perbandingan_cutoff/ap_antar_cutoff.png)
+
+Logistic Regression memperoleh AP tertinggi pada cutoff 10%. B3-O6 memperoleh AP tertinggi pada cutoff 20% dan 30%. Setiap cutoff mencakup pendaftaran yang masih aktif pada hari prediksi, sehingga jumlah pendaftaran uji berbeda. [Perbandingan Cutoff](notebooks/26_Perbandingan_Cutoff.ipynb) | [Rekapitulasi Metrik Evaluasi](outputs/experiments/perbandingan_cutoff/ringkasan_metrik.csv)
+
+Ablation cutoff 20% sedang berjalan. Notebook 27 membandingkan B3-O6 lengkap dengan tiga varian yang menghapus R5, R6, atau keduanya beserta edge baliknya. Fitur dan label Enrollment (R1) tetap sama.
+
 ## Notebook
 
-| File                                                                                         | Kode eksperimen | HeteroConv | HGT | Operator | Isi                                                   |
-| -------------------------------------------------------------------------------------------- | --------------- | :--------: | :-: | :------: | ----------------------------------------------------- |
-| [01_EduGuard_EDA_dan_Preprocessing.ipynb](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) | -               |     -      |  -  |    -     | EDA dan preprocessing OULAD                           |
-| [02_EduGuard_Konstruksi_Graf.ipynb](notebooks/02_EduGuard_Konstruksi_Graf.ipynb)             | -               |     -      |  -  |    -     | Konstruksi graf heterogen dan analisis jaringan (ENA) |
-| [03_EduGuard_Baseline_Tabular.ipynb](notebooks/03_EduGuard_Baseline_Tabular.ipynb)           | -               |     -      |  -  |    -     | Baseline Logistic Regression                          |
-| [04_HGT_1L.ipynb](notebooks/04_HGT_1L.ipynb)                                                 | A1              |     -      |  ✓  |    -     | -                                                     |
-| [05_HGT_2L.ipynb](notebooks/05_HGT_2L.ipynb)                                                 | A2              |     -      |  ✓  |    -     | -                                                     |
-| [06_HGT_3L.ipynb](notebooks/06_HGT_3L.ipynb)                                                 | A3              |     -      |  ✓  |    -     | -                                                     |
-| [07_HGT_4L.ipynb](notebooks/07_HGT_4L.ipynb)                                                 | A4              |     -      |  ✓  |    -     | -                                                     |
-| [08_HeteroConv-O0_1L.ipynb](notebooks/08_HeteroConv-O0_1L.ipynb)                             | B1              |     ✓      |  -  |    O0    | -                                                     |
-| [09_HeteroConv-O0_2L.ipynb](notebooks/09_HeteroConv-O0_2L.ipynb)                             | B2              |     ✓      |  -  |    O0    | -                                                     |
-| [10_HeteroConv-O0_3L.ipynb](notebooks/10_HeteroConv-O0_3L.ipynb)                             | B3              |     ✓      |  -  |    O0    | -                                                     |
-| [11_HeteroConv-O0_4L.ipynb](notebooks/11_HeteroConv-O0_4L.ipynb)                             | B4              |     ✓      |  -  |    O0    | -                                                     |
-| [12_HeteroConv-O0_1L-HGT_1L.ipynb](notebooks/12_HeteroConv-O0_1L-HGT_1L.ipynb)               | C2              |     ✓      |  ✓  |    O0    | -                                                     |
-| [13_HeteroConv-O0_1L-HGT_2L.ipynb](notebooks/13_HeteroConv-O0_1L-HGT_2L.ipynb)               | C3              |     ✓      |  ✓  |    O0    | -                                                     |
-| [14_HeteroConv-O0_1L-HGT_3L.ipynb](notebooks/14_HeteroConv-O0_1L-HGT_3L.ipynb)               | C4              |     ✓      |  ✓  |    O0    | -                                                     |
-| [15_HeteroConv-O1_3L.ipynb](notebooks/15_HeteroConv-O1_3L.ipynb)                             | B3–O1           |     ✓      |  -  |    O1    | -                                                     |
-| [16_HeteroConv-O2_3L.ipynb](notebooks/16_HeteroConv-O2_3L.ipynb)                             | B3–O2           |     ✓      |  -  |    O2    | -                                                     |
-| [17_HeteroConv-O3_3L.ipynb](notebooks/17_HeteroConv-O3_3L.ipynb)                             | B3–O3           |     ✓      |  -  |    O3    | -                                                     |
-| [18_HeteroConv-O4_3L.ipynb](notebooks/18_HeteroConv-O4_3L.ipynb)                             | B3–O4           |     ✓      |  -  |    O4    | -                                                     |
-| [19_HeteroConv-O5_3L.ipynb](notebooks/19_HeteroConv-O5_3L.ipynb)                             | B3–O5           |     ✓      |  -  |    O5    | -                                                     |
-| [20_HeteroConv-O6_3L.ipynb](notebooks/20_HeteroConv-O6_3L.ipynb)                             | B3–O6           |     ✓      |  -  |    O6    | -                                                     |
-| [21_HeteroConv-O7_3L.ipynb](notebooks/21_HeteroConv-O7_3L.ipynb)                             | B3–O7           |     ✓      |  -  |    O7    | -                                                     |
-| [22_Rekap_Operator_B3.ipynb](notebooks/22_Rekap_Operator_B3.ipynb)                           | -               |     -      |  -  |    -     | Rekap validasi dan pemilihan konfigurasi B3           |
-| [23_Evaluasi_Uji_Cutoff_20.ipynb](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb)                 | -               |     -      |  -  |    -     | Evaluasi uji cutoff 20%                               |
-| [24_Baseline_XGBoost.ipynb](notebooks/24_Baseline_XGBoost.ipynb)                             | -               |     -      |  -  |    -     | Pelatihan dan evaluasi XGBoost                        |
-| [25_Baseline_MLP_Tabular.ipynb](notebooks/25_Baseline_MLP_Tabular.ipynb)                     | -               |     -      |  -  |    -     | Pelatihan MLP dan rekap uji empat model               |
+| File                                                                                         | Kode eksperimen | HeteroConv | HGT | Operator | Isi                                                    |
+| -------------------------------------------------------------------------------------------- | --------------- | :--------: | :-: | :------: | ------------------------------------------------------ |
+| [01_EduGuard_EDA_dan_Preprocessing.ipynb](notebooks/01_EduGuard_EDA_dan_Preprocessing.ipynb) | -               |     -      |  -  |    -     | EDA dan preprocessing OULAD                            |
+| [02_EduGuard_Konstruksi_Graf.ipynb](notebooks/02_EduGuard_Konstruksi_Graf.ipynb)             | -               |     -      |  -  |    -     | Konstruksi graf heterogen dan analisis jaringan (ENA)  |
+| [03_EduGuard_Baseline_Tabular.ipynb](notebooks/03_EduGuard_Baseline_Tabular.ipynb)           | -               |     -      |  -  |    -     | Baseline Logistic Regression, XGBoost, dan MLP         |
+| [04_HGT_1L.ipynb](notebooks/04_HGT_1L.ipynb)                                                 | A1              |     -      |  ✓  |    -     | -                                                      |
+| [05_HGT_2L.ipynb](notebooks/05_HGT_2L.ipynb)                                                 | A2              |     -      |  ✓  |    -     | -                                                      |
+| [06_HGT_3L.ipynb](notebooks/06_HGT_3L.ipynb)                                                 | A3              |     -      |  ✓  |    -     | -                                                      |
+| [07_HGT_4L.ipynb](notebooks/07_HGT_4L.ipynb)                                                 | A4              |     -      |  ✓  |    -     | -                                                      |
+| [08_HeteroConv-O0_1L.ipynb](notebooks/08_HeteroConv-O0_1L.ipynb)                             | B1              |     ✓      |  -  |    O0    | -                                                      |
+| [09_HeteroConv-O0_2L.ipynb](notebooks/09_HeteroConv-O0_2L.ipynb)                             | B2              |     ✓      |  -  |    O0    | -                                                      |
+| [10_HeteroConv-O0_3L.ipynb](notebooks/10_HeteroConv-O0_3L.ipynb)                             | B3              |     ✓      |  -  |    O0    | -                                                      |
+| [11_HeteroConv-O0_4L.ipynb](notebooks/11_HeteroConv-O0_4L.ipynb)                             | B4              |     ✓      |  -  |    O0    | -                                                      |
+| [12_HeteroConv-O0_1L-HGT_1L.ipynb](notebooks/12_HeteroConv-O0_1L-HGT_1L.ipynb)               | C2              |     ✓      |  ✓  |    O0    | -                                                      |
+| [13_HeteroConv-O0_1L-HGT_2L.ipynb](notebooks/13_HeteroConv-O0_1L-HGT_2L.ipynb)               | C3              |     ✓      |  ✓  |    O0    | -                                                      |
+| [14_HeteroConv-O0_1L-HGT_3L.ipynb](notebooks/14_HeteroConv-O0_1L-HGT_3L.ipynb)               | C4              |     ✓      |  ✓  |    O0    | -                                                      |
+| [15_HeteroConv-O1_3L.ipynb](notebooks/15_HeteroConv-O1_3L.ipynb)                             | B3–O1           |     ✓      |  -  |    O1    | -                                                      |
+| [16_HeteroConv-O2_3L.ipynb](notebooks/16_HeteroConv-O2_3L.ipynb)                             | B3–O2           |     ✓      |  -  |    O2    | -                                                      |
+| [17_HeteroConv-O3_3L.ipynb](notebooks/17_HeteroConv-O3_3L.ipynb)                             | B3–O3           |     ✓      |  -  |    O3    | -                                                      |
+| [18_HeteroConv-O4_3L.ipynb](notebooks/18_HeteroConv-O4_3L.ipynb)                             | B3–O4           |     ✓      |  -  |    O4    | -                                                      |
+| [19_HeteroConv-O5_3L.ipynb](notebooks/19_HeteroConv-O5_3L.ipynb)                             | B3–O5           |     ✓      |  -  |    O5    | -                                                      |
+| [20_HeteroConv-O6_3L.ipynb](notebooks/20_HeteroConv-O6_3L.ipynb)                             | B3–O6           |     ✓      |  -  |    O6    | -                                                      |
+| [21_HeteroConv-O7_3L.ipynb](notebooks/21_HeteroConv-O7_3L.ipynb)                             | B3–O7           |     ✓      |  -  |    O7    | -                                                      |
+| [22_Operator_HeteroConv.ipynb](notebooks/22_Operator_HeteroConv.ipynb)                       | -               |     -      |  -  |    -     | Rekap validasi dan pemilihan konfigurasi B3            |
+| [23_Evaluasi_Cutoff20.ipynb](notebooks/23_Evaluasi_Cutoff20.ipynb)                           | -               |     -      |  -  |    -     | Evaluasi uji cutoff 20%                                |
+| [24_Evaluasi_Cutoff10.ipynb](notebooks/24_Evaluasi_Cutoff10.ipynb)                           | B3-O6           |     ✓      |  -  |    O6    | Evaluasi GNN dan tiga baseline tabular pada cutoff 10% |
+| [25_Evaluasi_Cutoff30.ipynb](notebooks/25_Evaluasi_Cutoff30.ipynb)                           | B3-O6           |     ✓      |  -  |    O6    | Evaluasi GNN dan tiga baseline tabular pada cutoff 30% |
+| [26_Perbandingan_Cutoff.ipynb](notebooks/26_Perbandingan_Cutoff.ipynb)                       | -               |     -      |  -  |    -     | Perbandingan metrik uji pada cutoff 10%, 20%, dan 30%  |
+| `27_Ablation_Study.ipynb`                                                                    | B3-O6           |     ✓      |  -  |    O6    | Ablation R5 dan R6 pada cutoff 20%, sedang berjalan    |
 
 ## Urutan menjalankan
 
-| Tahap                                   | Nomor notebook                                       |
-| --------------------------------------- | ---------------------------------------------------- |
-| Data, graf, dan baseline                | 01 → 02 → 03                                         |
-| Arsitektur dan kedalaman                | 04 → 08 → 12 → 09 → 05 → 10 → 06 → 13 → 11 → 07 → 14 |
-| Variasi operator                        | 15–21                                                |
-| Rekap validasi dan uji                  | 22 → 23                                              |
-| Baseline tabular tambahan dan rekap uji | 24 → 25                                              |
+| Tahap                     | Nomor notebook                                       |
+| ------------------------- | ---------------------------------------------------- |
+| Data, graf, dan baseline  | 01 → 02 → 03                                         |
+| Arsitektur dan kedalaman  | 04 → 08 → 12 → 09 → 05 → 10 → 06 → 13 → 11 → 07 → 14 |
+| Variasi operator          | 15–21                                                |
+| Rekap validasi dan uji    | 22 → 23                                              |
+| Evaluasi cutoff 10%       | 24                                                   |
+| Evaluasi cutoff 30%       | 25                                                   |
+| Perbandingan antar-cutoff | 26                                                   |
+| Ablation study            | 27                                                   |

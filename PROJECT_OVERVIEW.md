@@ -12,8 +12,10 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 | EDA, preprocessing, dan konstruksi graf | Notebook 01–02 menghasilkan snapshot 10%, 20%, dan 30%. ENA pada notebook 02 membahas topologi, sparsity, sentralitas, komunitas, dan perbedaan label pada pendaftaran yang berbagi materi di cutoff 20%.                                 |
 | Arsitektur dan kedalaman                | Notebook 04–14 membandingkan 11 konfigurasi pada cutoff 20%. B3–O0 memiliki rata-rata AP validasi tertinggi pada tahap ini (0,6382).                                                                                                      |
 | Operator per relasi                     | Notebook 15–22 membandingkan O0–O7 pada B3. Bersama tahap arsitektur, rekap memuat 18 konfigurasi GNN dan 54 pelatihan. B3–O6 terpilih dengan rata-rata AP validasi 0,6550 dari seed 42, 123, dan 2026. Selisihnya 0,0168 terhadap B3–O0. |
-| Evaluasi cutoff 20% | Notebook 23 membandingkan B3-O6 dengan Logistic Regression. Notebook 24 menambah XGBoost dan notebook 25 menambah MLP serta merekap hasil uji empat model. Set uji berisi 8.149 pendaftaran dengan prevalensi risiko 37,32%. |
-| Pekerjaan berikutnya                    | Evaluasi model pada cutoff 10% dan 30%, ablation, dan analisis kesalahan.                                                                                                                                                                 |
+| Evaluasi cutoff 20% | Notebook 03 membandingkan Logistic Regression, XGBoost, dan MLP. Notebook 23 mengevaluasi B3-O6 bersama Logistic Regression. Rekap empat model dibuat di Notebook 03 setelah hasil Notebook 23 tersedia. Set uji berisi 8.149 pendaftaran dengan prevalensi risiko 37,32%. |
+| Evaluasi cutoff 10% dan 30% | Notebook 24 dan 25 mengevaluasi empat model. Notebook 26 merekap enam metrik dari ketiga cutoff. |
+| Ablation cutoff 20% | Pelatihan empat varian B3-O6 sedang berjalan di Notebook 27. |
+| Pekerjaan berikutnya | Selesaikan ablation, lalu analisis kesalahan prediksi. |
 
 | Metrik uji | B3-O6 | Logistic Regression | XGBoost | MLP Tabular |
 | --- | ---: | ---: | ---: | ---: |
@@ -29,6 +31,18 @@ EduGuard memperkirakan risiko gagal atau mengundurkan diri pada setiap pendaftar
 Keempat model dievaluasi pada 8.149 pendaftaran uji dengan cutoff 20%. Untuk B3-O6, XGBoost, dan MLP, tabel menampilkan rata-rata dari tiga seed (42, 123, dan 2026), dengan simpangan baku khusus untuk AP. Logistic Regression dijalankan sekali. [Ringkasan uji](outputs/experiments/cutoff_20_evaluasi_uji_tabular/ringkasan_uji.csv)
 
 AP dan ROC AUC dihitung dari skor risiko. Accuracy, Macro F1, precision, dan recall dihitung dari kelas prediksi setelah threshold dari data validasi diterapkan. [Rekap validasi GNN](outputs/experiments/cutoff_20_b3_rekap_operator/ringkasan_AP.csv)
+
+### Hasil antar-cutoff
+
+| Cutoff | Pendaftaran uji | AP B3-O6 | Baseline tabular terbaik | AP baseline | Selisih AP (poin persentase) |
+| --- | ---: | ---: | --- | ---: | ---: |
+| 10% | 8.403 | 0,5828 ± 0,0025 | Logistic Regression | 0,5848 | -0,19 |
+| 20% | 8.149 | 0,6590 ± 0,0020 | MLP Tabular | 0,6226 | +3,64 |
+| 30% | 7.853 | 0,6902 ± 0,0029 | Logistic Regression | 0,6515 | +3,87 |
+
+Logistic Regression memperoleh AP tertinggi pada cutoff 10%. B3-O6 memperoleh AP tertinggi pada cutoff 20% dan 30%. Setiap cutoff mencakup pendaftaran yang masih aktif pada hari prediksi, sehingga jumlah pendaftaran uji berbeda. [Notebook 26](notebooks/26_Perbandingan_Cutoff.ipynb) · [Rekap enam metrik](outputs/experiments/perbandingan_cutoff/ringkasan_metrik.csv)
+
+Ablation cutoff 20% sedang berjalan. Notebook 27 membandingkan B3-O6 lengkap dengan tiga varian yang menghapus R5, R6, atau keduanya beserta edge baliknya. Fitur dan label Enrollment (R1) tetap sama.
 
 ## 1. Tujuan dan ruang lingkup
 
@@ -195,9 +209,9 @@ Urutan eksperimen dimulai dari perbandingan awal Logistic Regression dan satu GN
 | E03 | Implementasi selesai    | Notebook 01 memisahkan mahasiswa antarsplit dan mencocokkan label dengan pendaftaran. Waktu ketersediaan label lintas periode masih menjadi batas evaluasi.                                       |
 | E04 | Selesai                 | Snapshot fitur tersedia untuk cutoff 10%, 20%, dan 30%. Parameter transformasi diambil dari data latih.                                                                                           |
 | E05 | Selesai                 | [Notebook 02](notebooks/02_EduGuard_Konstruksi_Graf.ipynb) memeriksa 48 graf pada tiga cutoff dan menampilkan contoh satu pendaftaran. ENA memakai data latih dan validasi pada cutoff 20%.       |
-| E06 | Sebagian | Logistic Regression, XGBoost, dan MLP sudah diuji pada cutoff 20% di notebook 03, 24, dan 25. Prediksi kelas mayoritas masih tercatat dalam rencana. |
-| E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Rekap_Operator_B3.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 berdasarkan AP validasi.                                                                         |
-| E08 | Selesai pada cutoff 20% | [Notebook 25](notebooks/25_Baseline_MLP_Tabular.ipynb) merekap hasil uji B3-O6 dan tiga model tabular. Evaluasi cutoff 10% dan 30% serta ablation masih terbuka. |
+| E06 | Sebagian | Logistic Regression, XGBoost, dan MLP sudah diuji pada cutoff 20% di Notebook 03. Prediksi kelas mayoritas masih tercatat dalam rencana. |
+| E07 | Selesai pada cutoff 20% | [Notebook 22](notebooks/22_Operator_HeteroConv.ipynb) merangkum 54 pelatihan GNN dan memilih B3-O6 berdasarkan AP validasi.                                                                         |
+| E08 | Evaluasi tiga cutoff selesai | [Notebook 26](notebooks/26_Perbandingan_Cutoff.ipynb) merekap hasil cutoff 10%, 20%, dan 30%. Ablation cutoff 20% sedang berjalan. |
 | E09 | Sebagian                | Pemeriksaan mahasiswa antarsplit, cutoff fitur, dan konsistensi label sudah ada. Ketersediaan label pada tanggal prediksi lintas periode masih perlu dibuktikan untuk klaim evaluasi kronologis.  |
 | E11 | Selesai menurut tim     | Checklist proposal dicatat sebagai selesai berdasarkan konfirmasi tim. [Dokumen proposal](docs/GSD-Proposal.docx)                                                                                 |
 | E12 | Bukti diperlukan        | README mencatat urutan menjalankan notebook. Hasil reproduksi per anggota masih perlu dicatat.                                                                                                    |
@@ -678,7 +692,6 @@ Tim menggunakan panduan desain eksperimen, GNN, dan pemeriksaan referensi saat m
 
 | Pekerjaan                         | Tindak lanjut                                                                          |
 | --------------------------------- | -------------------------------------------------------------------------------------- |
-| Evaluasi cutoff 10% dan 30%       | Gunakan snapshot yang sudah tersedia, lalu laporkan hasil uji per cutoff.              |
 | Ablation dan analisis kesalahan   | Catat komponen yang diuji serta pengaruhnya pada hasil.                                |
 | Ketersediaan label lintas periode | Pertahankan batas klaim retrospektif sampai waktu ketersediaan label dapat dibuktikan. |
 | Reproduksi                        | Catat hasil eksekusi ulang anggota lain, versi lingkungan, dan selisih yang ditemukan. |
@@ -751,4 +764,4 @@ Pada 8.149 pendaftaran uji, HeteroConv tiga lapis terpilih memperoleh AP 0,6590 
 
 **Caption untuk laporan.** Workflow Training Data EduGuard pada cutoff 20%. Checkpoint dipilih berdasarkan AP validasi. Classification threshold ditentukan dari validasi dan dikunci sebelum evaluasi pada data uji.
 
-[Notebook 04: prosedur pelatihan](notebooks/04_HGT_1L.ipynb) · [Notebook 20: arsitektur B3-O6](notebooks/20_HeteroConv-O6_3L.ipynb) · [Notebook 22: rekap validasi](notebooks/22_Rekap_Operator_B3.ipynb) · [Notebook 23: evaluasi uji](notebooks/23_Evaluasi_Uji_Cutoff_20.ipynb)
+[Notebook 04: prosedur pelatihan](notebooks/04_HGT_1L.ipynb) · [Notebook 20: arsitektur B3-O6](notebooks/20_HeteroConv-O6_3L.ipynb) · [Notebook 22: rekap validasi](notebooks/22_Operator_HeteroConv.ipynb) · [Notebook 23: evaluasi uji](notebooks/23_Evaluasi_Cutoff20.ipynb)
