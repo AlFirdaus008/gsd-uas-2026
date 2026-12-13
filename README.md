@@ -88,6 +88,35 @@ Pengaturan berlaku juga pada edge balik tiap relasi. B3-O0 (HeteroConv 3 Layer, 
 
 ## Alur Pelatihan dan Evaluasi
 
+```mermaid
+flowchart TD
+    A["Load OULAD Data"] --> B["OULAD EDA"]
+    B --> C["Preprocessing"]
+    C --> C1["Join Tables, Handle Missing Values, Summarize Activity"]
+    C1 --> D["Cutoff Features and Labels"]
+    D --> D1["Period-Based Split, No Student Overlap"]
+    D1 --> E["Heterogeneous Graph Construction"]
+    E --> F["Network Analysis (ENA)"]
+    F --> G["GNN Architecture and Depth at 20%"]
+    G --> H["Per-Relation Operator Tests at 20%"]
+    D1 --> I["Tabular Training at 20%"]
+    H --> J["20% Training and Validation Summary"]
+    I --> J
+    J --> K["10% Evaluation"]
+    J --> L["20% Evaluation"]
+    J --> M["30% Evaluation"]
+    K --> N["Cross-Cutoff Results"]
+    L --> N
+    M --> N
+    N --> O["R5/R6 Ablation at 20%"]
+    O --> P["Risk Detection Analysis"]
+
+    classDef default fill:#fff,stroke:#000,stroke-width:2px,color:#000;
+    classDef detail fill:#fff,stroke:#000,stroke-width:1.5px,color:#000,font-size:12px;
+    class C1,D1 detail;
+    linkStyle default stroke:#000,stroke-width:2px;
+```
+
 1. **Siapkan data untuk tiap cutoff.** Gunakan fitur yang tersedia sampai 10%, 20%, atau 30% durasi perkuliahan. Bentuk data latih, validasi, dan uji. Pelajari transformasi fitur dari data latih.
 2. **Latih dan pilih konfigurasi GNN pada cutoff 20%.** Bandingkan arsitektur dan kedalaman lebih dahulu, lalu bandingkan operator pada HeteroConv tiga lapis. Gunakan seed 42, 123, dan 2026. Untuk tiap seed, simpan checkpoint dengan AP validasi tertinggi. Rata-rata AP validasi menentukan konfigurasi terpilih.
 3. **Latih ulang model pada cutoff 10% dan 30%.** Gunakan konfigurasi GNN yang sama. Latih juga Logistic Regression, XGBoost, dan MLP pada tiap cutoff. Pilih checkpoint GNN dan threshold klasifikasi dari validasi pada cutoff yang sama. Threshold dipilih berdasarkan Macro F1.
@@ -114,8 +143,6 @@ B3-O0 (HeteroConv 3 Layer, dengan TransformerConv pada R1 dan R6, GATv2Conv dan 
 | 10%    |           8.403 |                                                                   0,5828 ± 0,0025 | Logistic Regression      |      0,5848 |                        -0,19 |
 | 20%    |           8.149 |                                                                   0,6590 ± 0,0020 | MLP Tabular              |      0,6226 |                        +3,64 |
 | 30%    |           7.853 |                                                                   0,6902 ± 0,0029 | Logistic Regression      |      0,6515 |                        +3,87 |
-
-![Grafik AP empat model pada cutoff 10%, 20%, dan 30%](outputs/experiments/perbandingan_cutoff/ap_antar_cutoff.png)
 
 Logistic Regression memperoleh AP tertinggi pada cutoff 10%. B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) memperoleh AP tertinggi pada cutoff 20% dan 30%. Setiap cutoff mencakup pendaftaran yang masih aktif pada hari prediksi, sehingga jumlah pendaftaran uji berbeda. [Perbandingan Cutoff](notebooks/26_Perbandingan_Cutoff.ipynb) | [Rekapitulasi Metrik Evaluasi](outputs/experiments/perbandingan_cutoff/ringkasan_metrik.csv)
 
@@ -180,6 +207,12 @@ AP tanpa R6 naik pada ketiga seed. Pada seed 123, jumlah kasus risiko yang terde
 | Perbandingan deteksi risiko | 28                                                   |
 
 ## Kesimpulan Eksperimen Penelitian
+
+**Model terbaik berdasarkan AP uji.** Logistic Regression unggul pada cutoff 10% (0,5848). B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) unggul pada cutoff 20% (0,6590) dan 30% (0,6902).
+
+![AP uji pada tiga cutoff. Logistic Regression unggul pada 10%, dan B3-O6 unggul pada 20% dan 30%.](outputs/experiments/perbandingan_cutoff/ap_antar_cutoff.png)
+
+**Hasil ablation pada cutoff 20%.** Varian tanpa R6 mencapai AP 0,6685, naik 0,93 poin persentase dibandingkan graf lengkap yang dilatih ulang pada eksperimen yang sama. [Grafik ablation](outputs/experiments/cutoff_20_ablation/metrik_uji_ablation.png)
 
 | Nomor | Pertanyaan penelitian                                                                                                                                                                        | Jawaban                                                                                                                                                                                                                       |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

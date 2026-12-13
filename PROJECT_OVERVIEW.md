@@ -35,6 +35,8 @@ AP dan ROC AUC dihitung dari skor risiko. Accuracy, Macro F1, precision, dan rec
 
 ### Hasil antar-cutoff
 
+Logistic Regression memperoleh AP uji tertinggi pada cutoff 10% (0,5848). B3-O6 memperoleh AP tertinggi pada cutoff 20% (0,6590) dan 30% (0,6902). [Grafik AP antar-cutoff](outputs/experiments/perbandingan_cutoff/ap_antar_cutoff.png)
+
 | Cutoff | Pendaftaran uji | AP B3-O6 (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge baliknya) | Baseline tabular terbaik | AP baseline | Selisih AP (poin persentase) |
 | --- | ---: | ---: | --- | ---: | ---: |
 | 10% | 8.403 | 0,5828 ± 0,0025 | Logistic Regression | 0,5848 | -0,19 |
@@ -54,7 +56,7 @@ B3-O6 lengkap (HeteroConv 3 Layer, dengan GATv2Conv pada Enrollment dan edge bal
 | Tanpa R6 | 0,6685 ± 0,0039 | +0,93 |
 | Tanpa R5 dan R6 | 0,6560 ± 0,0199 | −0,33 |
 
-AP tanpa R6 naik pada ketiga seed. Pada seed 123, jumlah kasus risiko yang terdeteksi bertambah 160 dan peringatan keliru bertambah 268. Pada seed 42 dan 2026, jumlah kasus risiko yang terdeteksi masing-masing turun 75 dan 23. Ringkasan pengumpulan asesmen tetap tersedia pada R1. Ablation ini mencerminkan cutoff 20%. [Notebook 27](notebooks/27_Ablation_Study.ipynb), [Notebook 28](notebooks/28_Perbandingan_Deteksi_Risiko.ipynb) dan [Rekap ablation](outputs/experiments/cutoff_20_ablation/ringkasan_uji.csv)
+AP tanpa R6 naik pada ketiga seed. Pada seed 123, jumlah kasus risiko yang terdeteksi bertambah 160 dan peringatan keliru bertambah 268. Pada seed 42 dan 2026, jumlah kasus risiko yang terdeteksi masing-masing turun 75 dan 23. Ringkasan pengumpulan asesmen tetap tersedia pada R1. Ablation ini mencerminkan cutoff 20%. [Notebook 27](notebooks/27_Ablation_Study.ipynb), [Notebook 28](notebooks/28_Perbandingan_Deteksi_Risiko.ipynb) dan [Rekap ablation](outputs/experiments/cutoff_20_ablation/ringkasan_uji.csv), [Grafik metrik ablation](outputs/experiments/cutoff_20_ablation/metrik_uji_ablation.png) dan [Grafik perubahan prediksi per seed](outputs/experiments/cutoff_20_analisis_kesalahan/perubahan_prediksi_per_seed.png)
 
 ## 1. Tujuan dan ruang lingkup
 
